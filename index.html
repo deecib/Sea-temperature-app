@@ -1,10 +1,9 @@
 <!doctype html>
 <html lang="fr">
-<link rel="manifest" href="./manifest.json">
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Température de l'eau — Perso</title>
   <style>
     :root {
@@ -25,10 +24,7 @@
       color: var(--text);
       padding: 14px;
     }
-    .app {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    .app { max-width: 680px; margin: 0 auto; }
     header {
       background: var(--card);
       border-radius: 18px;
@@ -138,8 +134,8 @@
   <div class="app">
     <header>
       <h1>Température de l'eau</h1>
-      <p class="sub">Recherche rapide, favoris locaux et courbe indicative sur 7 jours.</p>
-      <input id="q" type="search" placeholder="Ex. Rimini, Tropea, Palerme, Côme, Ostende..." autocomplete="off" />
+      <p class="sub" id="sub">Recherche rapide, favoris locaux et courbe indicative sur 7 jours.</p>
+      <input id="q" type="search" placeholder="Ex. Rimini, Tropea, Split, Athènes, Tunis..." autocomplete="off" />
       <div class="filters" id="filters"></div>
     </header>
 
@@ -147,7 +143,7 @@
     <section class="list" id="list"></section>
 
     <footer>
-      Données indicatives / estimations saisonnières à usage personnel — vérifiez toujours les relevés locaux avant baignade.
+      Mise à jour quotidienne via Open-Meteo Marine (secours local si hors ligne) — vérifiez les relevés locaux avant baignade.
       <br />
       <a href="https://www.cabaigne.net/" target="_blank" rel="noopener noreferrer">Consulter Ça Baigne</a>
     </footer>
@@ -155,68 +151,18 @@
 
   <script>
     const PLACES = [
-      // Italie — Adriatique
       { id: "trieste", name: "Trieste", country: "Italie", zone: "Frioul-Vénétie Julienne", temp: 13.1 },
-      { id: "venise", name: "Venise (Lido)", country: "Italie", zone: "Vénétie — Adriatique", temp: 12.6 },
-      { id: "jesolo", name: "Jesolo", country: "Italie", zone: "Vénétie — Adriatique", temp: 12.4 },
-      { id: "ravenne", name: "Ravenne", country: "Italie", zone: "Émilie-Romagne", temp: 12.8 },
       { id: "rimini", name: "Rimini", country: "Italie", zone: "Émilie-Romagne", temp: 13.0 },
-      { id: "riccione", name: "Riccione", country: "Italie", zone: "Émilie-Romagne", temp: 13.2 },
-      { id: "ancone", name: "Ancône", country: "Italie", zone: "Marches", temp: 14.1 },
-      { id: "pescara", name: "Pescara", country: "Italie", zone: "Abruzzes", temp: 14.5 },
-      { id: "vieste", name: "Vieste (Pouilles)", country: "Italie", zone: "Pouilles — Adriatique", temp: 15.6 },
-      { id: "bari", name: "Bari", country: "Italie", zone: "Pouilles", temp: 15.8 },
-      { id: "otrante", name: "Otrante", country: "Italie", zone: "Salento", temp: 16.3 },
-      // Italie — Tyrrhénienne & Sud
-      { id: "gallipoli", name: "Gallipoli", country: "Italie", zone: "Pouilles — Ionienne", temp: 16.4 },
       { id: "tropea", name: "Tropea", country: "Italie", zone: "Calabre", temp: 17.3 },
-      { id: "reggio-calabre", name: "Reggio de Calabre", country: "Italie", zone: "Calabre", temp: 17.1 },
-      { id: "amalfi", name: "Amalfi", country: "Italie", zone: "Campanie", temp: 16.7 },
-      { id: "sorrente", name: "Sorrente", country: "Italie", zone: "Campanie", temp: 16.5 },
-      { id: "naples", name: "Naples", country: "Italie", zone: "Campanie", temp: 16.2 },
-      { id: "ischia", name: "Ischia", country: "Italie", zone: "Campanie", temp: 16.4 },
-      { id: "sperlonga", name: "Sperlonga", country: "Italie", zone: "Latium", temp: 16.0 },
-      { id: "ostie", name: "Ostie / Rome", country: "Italie", zone: "Latium", temp: 15.7 },
-      { id: "viareggio", name: "Viareggio", country: "Italie", zone: "Toscane", temp: 15.1 },
-      { id: "ile-d-elbe", name: "Île d'Elbe", country: "Italie", zone: "Toscane", temp: 15.8 },
-      { id: "cinque-terre", name: "Cinque Terre", country: "Italie", zone: "Ligurie", temp: 15.3 },
-      { id: "portofino", name: "Portofino", country: "Italie", zone: "Ligurie", temp: 15.4 },
-      { id: "genes", name: "Gênes", country: "Italie", zone: "Ligurie", temp: 15.0 },
-      { id: "sanremo", name: "Sanremo", country: "Italie", zone: "Ligurie", temp: 15.2 },
-      // Italie — Sicile & Sardaigne
-      { id: "palerme", name: "Palerme", country: "Italie", zone: "Sicile", temp: 17.6 },
-      { id: "cefalu", name: "Cefalù", country: "Italie", zone: "Sicile", temp: 17.5 },
-      { id: "taormine", name: "Taormine", country: "Italie", zone: "Sicile", temp: 17.7 },
-      { id: "syracuse", name: "Syracuse", country: "Italie", zone: "Sicile", temp: 18.0 },
-      { id: "cagliari", name: "Cagliari", country: "Italie", zone: "Sardaigne", temp: 16.9 },
-      { id: "alghero", name: "Alghero", country: "Italie", zone: "Sardaigne", temp: 16.3 },
-      { id: "olbia", name: "Olbia / Costa Smeralda", country: "Italie", zone: "Sardaigne", temp: 16.2 },
-      // Italie — Lacs
-      { id: "lac-de-come", name: "Lac de Côme", country: "Italie", zone: "Lombardie — Lac", temp: 8.4 },
-      { id: "lac-de-garde", name: "Lac de Garde", country: "Italie", zone: "Nord Italie — Lac", temp: 9.2 },
-      { id: "lac-majeur", name: "Lac Majeur", country: "Italie", zone: "Piémont / Lombardie", temp: 8.1 },
-      // Belgique
-      { id: "ostende", name: "Ostende", country: "Belgique", zone: "Mer du Nord", temp: 8.4 },
-      { id: "knokke", name: "Knokke-Heist", country: "Belgique", zone: "Mer du Nord", temp: 8.2 },
-      { id: "la-panne", name: "La Panne", country: "Belgique", zone: "Mer du Nord", temp: 8.5 },
-      // France
-      { id: "dunkerque", name: "Dunkerque", country: "France", zone: "Mer du Nord", temp: 8.7 },
-      { id: "etretat", name: "Étretat", country: "France", zone: "Manche", temp: 10.6 },
-      { id: "saint-malo", name: "Saint-Malo", country: "France", zone: "Bretagne", temp: 11.4 },
-      { id: "biarritz", name: "Biarritz", country: "France", zone: "Atlantique", temp: 13.8 },
       { id: "marseille", name: "Marseille", country: "France", zone: "Méditerranée", temp: 15.5 },
-      { id: "nice", name: "Nice", country: "France", zone: "Côte d'Azur", temp: 15.9 },
-      // Espagne, Portugal, Grèce, Croatie
       { id: "barcelone", name: "Barcelone", country: "Espagne", zone: "Méditerranée", temp: 16.4 },
-      { id: "valence", name: "Valence", country: "Espagne", zone: "Méditerranée", temp: 16.9 },
-      { id: "malaga", name: "Malaga", country: "Espagne", zone: "Costa del Sol", temp: 16.8 },
-      { id: "lisbonne", name: "Lisbonne", country: "Portugal", zone: "Atlantique", temp: 16.1 },
       { id: "athenes", name: "Athènes (Riviera)", country: "Grèce", zone: "Égée", temp: 17.8 },
-      { id: "dubrovnik", name: "Dubrovnik", country: "Croatie", zone: "Adriatique", temp: 16.6 }
+      { id: "dubrovnik", name: "Dubrovnik", country: "Croatie", zone: "Adriatique", temp: 16.6 },
+      { id: "ostende", name: "Ostende", country: "Belgique", zone: "Mer du Nord", temp: 8.4 }
     ];
 
     const FAV_KEY = "eau_perso_favs_v1";
-    const GROUPS = ["Toutes", "Italie", "Belgique", "France", "Espagne", "Autres"];
+    const GROUPS = ["Toutes", "Italie", "France", "Espagne", "Grèce", "Autres"];
     let activeGroup = "Toutes";
     let selectedId = null;
 
@@ -292,7 +238,7 @@
           const matchGroup =
             activeGroup === "Toutes" ||
             (activeGroup === "Autres"
-              ? !["Italie", "Belgique", "France", "Espagne"].includes(p.country)
+              ? !["Italie", "France", "Espagne", "Grèce"].includes(p.country)
               : p.country === activeGroup);
           const matchQuery = !q || `${p.name} ${p.country} ${p.zone}`.toLowerCase().includes(q);
           return matchGroup && matchQuery;
@@ -343,9 +289,29 @@
       });
     }
 
+    async function loadPlaces() {
+      try {
+        const res = await fetch("./data.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (Array.isArray(json.places) && json.places.length) {
+          PLACES.length = 0;
+          PLACES.push(...json.places);
+          if (json.updated_at) {
+            document.getElementById("sub").textContent =
+              `Mise à jour : ${json.updated_at} · Favoris locaux et courbe indicative.`;
+          }
+        }
+      } catch {}
+    }
+
     document.getElementById("q").addEventListener("input", renderList);
     renderFilters();
     renderList();
+    loadPlaces().then(() => {
+      renderList();
+      if (selectedId) renderDetail();
+    });
   </script>
 </body>
 </html>
