@@ -162,6 +162,13 @@
       <input id="q" type="search" placeholder="Ex. Rimini, Tropea, Split, Athènes, Tunis..." autocomplete="off" />
       <div class="filters" id="filters"></div>
     </header>
+    <section class="nearest" id="nearest">
+      <div>
+        <div class="city-name" id="nearest-title">Mer la plus proche</div>
+        <div class="city-zone" id="nearest-sub">Optionnel : utilisez votre position pour trouver la côte la plus proche.</div>
+      </div>
+      <button class="nearest-btn" id="btn-locate" type="button">Me localiser</button>
+    </section>
 
     <section class="detail" id="detail"></section>
     <section class="list" id="list"></section>
@@ -207,7 +214,69 @@
     }
 
     function renderFilters() {
-      const el = document.getElementById("filters");
+      const el =     let nearestId = null;
+
+    function distanceKm(lat1, lon1, lat2, lon2) {
+      const toRad = d => (d * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function locateNearestSea() {
+      const title = document.getElementById("nearest-title");
+      const sub = document.getElementById("nearest-sub");
+
+      if (!navigator.geolocation) {
+        sub.textContent = "Géolocalisation non supportée sur cet appareil.";
+        return;
+      }
+
+      sub.textContent = "Recherche de votre position...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          const withCoords = PLACES.filter(p => typeof p.lat === "number" && typeof p.lon === "number");
+          if (!withCoords.length) {
+            sub.textContent = "Coordonnées indisponibles dans data.json.";
+            return;
+          }
+
+          let best = withCoords[0];
+          let bestKm = distanceKm(latitude, longitude, best.lat, best.lon);
+          for (const p of withCoords.slice(1)) {
+            const d = distanceKm(latitude, longitude, p.lat, p.lon);
+            if (d < bestKm) {
+              best = p;
+              bestKm = d;
+            }
+          }
+
+          nearestId = best.id;
+          title.textContent = `Plus proche : ${best.name} (${best.temp.toFixed(1)} °C)`;
+          sub.textContent = `${best.country} · ${best.zone} · ~${Math.round(bestKm)} km (cliquer pour voir la courbe)`;
+        },
+        () => {
+          sub.textContent = "Position refusée ou indisponible. Vous pouvez toujours filtrer manuellement.";
+        },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
+      );
+    }
+
+    document.getElementById("btn-locate").addEventListener("click", (e) => {
+      e.stopPropagation();
+      locateNearestSea();
+    });
+    document.getElementById("nearest").addEventListener("click", () => {
+      if (!nearestId) return;
+      selectedId = nearestId;
+      renderDetail();
+    });
+ document.getElementById("filters");
       el.innerHTML = GROUPS.map(g =>
         `<button class="chip ${g === activeGroup ? "active" : ""}" data-g="${g}">${g}</button>`
       ).join("");
