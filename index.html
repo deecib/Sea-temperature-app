@@ -67,14 +67,14 @@
     </section>
     <section class="detail" id="detail"></section>
     <section class="list" id="list"></section>
-    <section class="legend" aria-label="Légende des températures">
-      <span class="legend-item t-ice">&lt; 5°</span>
-      <span class="legend-item t-cold">5–15°</span>
-      <span class="legend-item t-cool">16–17°</span>
-      <span class="legend-item t-fresh">18–19°</span>
-      <span class="legend-item t-mild">20–21° frais</span>
-      <span class="legend-item t-warm">22–24° agréable</span>
-      <span class="legend-item t-hot">25°+</span>
+<section class="legend" aria-label="Légende des températures">
+      <span class="legend-item t-ice">&lt; 5° glaciale</span>
+      <span class="legend-item t-cold">5–15° froide</span>
+      <span class="legend-item t-cool">16–18° fraîche</span>
+      <span class="legend-item t-fresh">19–20° modérée</span>
+      <span class="legend-item t-mild">21–22° douce</span>
+      <span class="legend-item t-warm">23–24° agréable</span>
+      <span class="legend-item t-hot">25°+ chaude</span>
     </section>
     <footer>
       Mise à jour quotidienne via Open-Meteo Marine (secours local si hors ligne).<br />
@@ -96,16 +96,16 @@
       const base = Number(p.temp ?? 15);
       return Array.from({length:7}, (_,i) => Number((base + Math.sin(seed + i*.85)*.65 - (6-i)*.08).toFixed(1)));
     }
-    function tempClass(temp) {
-      if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
-      if (temp < 5)  return "t-ice";
-      if (temp < 16) return "t-cold";
-      if (temp < 18) return "t-cool";
-      if (temp < 20) return "t-fresh";
-      if (temp < 22) return "t-mild";
-      if (temp < 25) return "t-warm";
-      return "t-hot";
-    }
+function tempClass(temp) {
+  if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
+  if (temp < 5) return "t-ice";
+  if (temp < 16) return "t-cold";   // 5–15°
+  if (temp < 19) return "t-cool";   // 16–18°
+  if (temp < 21) return "t-fresh";  // 19–20°
+  if (temp < 23) return "t-mild";   // 21–22°
+  if (temp < 25) return "t-warm";   // 23–24°
+  return "t-hot";                   // 25°+
+}
     function renderFilters() {
       const el = document.getElementById("filters");
       el.innerHTML = GROUPS.map(g => `<button class="chip ${g===activeGroup?"active":""}" data-g="${g}">${g}</button>`).join("");
