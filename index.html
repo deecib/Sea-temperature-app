@@ -288,24 +288,47 @@
     }
 
     function renderList() {
-      const q = (document.getElementById("q").value || "").trim().toLowerCase(), favSet = new Set(getFavs());
+      const q = (document.getElementById("q").value || "").trim().toLowerCase();
+      const favSet = new Set(getFavs());
+
       const rows = PLACES.filter(p => {
         const c = p.country || "";
-        const okG =
-          activeGroup === "Toutes" ||
-          (activeGroup === "Favoris" && favSet.has(p.id)) ||
-          (activeGroup === "Baignade agréable" && typeof p.temp === "number" && p.temp >= 20) ||
-          (activeGroup === "Autres" && !["Italie","France","Espagne","Grèce"].includes(c)) ||
-          c === activeGroup;
-        return okG && (!q || `${p.name} ${c} ${p.zone||""}`.toLowerCase().includes(q));
-      }).sort((a,b) => (favSet.has(a.id)?0:1)-(favSet.has(b.id)?0:1) || String(a.name).localeCompare(String(b.name),"fr"));
+        const rawTemp = p.temp ?? p.water_temp ?? p.sea_temp;
+        const t = Number(String(rawTemp ?? "").replace(",", ".").replace(/[^\d.-]/g, ""));
+
+        let okG = false;
+        if (activeGroup === "Toutes") okG = true;
+        else if (activeGroup === "Favoris") okG = favSet.has(p.id);
+        else if (activeGroup === "Baignade agréable") okG = Number.isFinite(t) && t >= 20;
+        else if (activeGroup === "Autres") okG = !["Italie", "France", "Espagne", "Grèce"].includes(c);
+        else okG = c === activeGroup;
+
+        return okG && (!q || `${p.name} ${c} ${p.zone || ""}`.toLowerCase().includes(q));
+      }).sort((a, b) =>
+        (favSet.has(a.id) ? 0 : 1) - (favSet.has(b.id) ? 0 : 1) ||
+        String(a.name).localeCompare(String(b.name), "fr")
+      );
+
       const list = document.getElementById("list");
-      list.innerHTML = rows.length ? rows.map(p => {
-        const fav = favSet.has(p.id);
-        return `<div class="row" data-id="${p.id}"><div><div class="city-name">${p.name}</div><div class="city-zone">${p.country||""} · ${p.zone||""}</div></div><div class="right"><span class="temp-pill ${tempClass(p.temp)}">${typeof p.temp==="number"?`${p.temp.toFixed(1)} °C`:"—"}</span><button class="fav-btn ${fav?"active":""}" data-fav="${p.id}">${fav?"★":"☆"}</button></div></div>`;
-      }).join("") : `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
+      list.innerHTML = rows.length
+        ? rows.map(p => {
+            const fav = favSet.has(p.id);
+            const rawTemp = p.temp ?? p.water_temp ?? p.sea_temp;
+            const t = Number(String(rawTemp ?? "").replace(",", ".").replace(/[^\d.-]/g, ""));
+            const tempVal = Number.isFinite(t) ? t : null;
+            return `<div class="row" data-id="${p.id}"><div><div class="city-name">${p.name}</div><div class="city-zone">${p.country || ""} · ${p.zone || ""}</div></div><div class="right"><span class="temp-pill ${tempClass(tempVal)}">${tempVal !== null ? `${tempVal.toFixed(1)} °C` : "—"}</span><button class="fav-btn ${fav ? "active" : ""}" data-fav="${p.id}">${fav ? "★" : "☆"}</button></div></div>`;
+          }).join("")
+        : `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
+
       list.querySelectorAll(".row").forEach(r => r.onclick = () => { selectedId = r.dataset.id; renderDetail(); });
-      list.querySelectorAll(".fav-btn").forEach(b => b.onclick = e => { e.stopPropagation(); const n = new Set(getFavs()); n.has(b.dataset.fav)?n.delete(b.dataset.fav):n.add(b.dataset.fav); setFavs([...n]); renderList(); });
+      list.querySelectorAll(".fav-btn").forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        const n = new Set(getFavs());
+        n.has(b.dataset.fav) ? n.delete(b.dataset.fav) : n.add(b.dataset.fav);
+        setFavs([...n]);
+        renderList();
+      });
+    }
     }
 
     const distKm = (a,b,c,d) => { const r=x=>x*Math.PI/180, h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2; return 2*6371*Math.atan2(Math.sqrt(h),Math.sqrt(1-h)); };
