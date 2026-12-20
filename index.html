@@ -135,6 +135,12 @@
     document.getElementById("nearest").addEventListener("click", () => { if (nearestId) { selectedId = nearestId; renderDetail(); } });
     document.getElementById("q").addEventListener("input", renderList);
     renderFilters(); renderList(); loadPlaces().then(() => { renderList(); if (selectedId) renderDetail(); });
+    if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+    }
+    
   </script>
 </body>
 </html>
