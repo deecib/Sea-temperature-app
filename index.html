@@ -1,4 +1,4 @@
-!doctype html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
@@ -25,7 +25,17 @@
     .detail { padding:16px; display:none; }
     .detail.open { display:block; }
     .detail-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .detail-head-right { display:flex; align-items:center; gap:8px; }
+    .close-detail { border:1px solid var(--border); background:#f8fafc; color:var(--text); border-radius:999px; padding:6px 10px; font-size:.85rem; cursor:pointer; }
     .temp-big { font-size:2rem; font-weight:700; padding:6px 12px; border-radius:999px; display:inline-block; }
+
+    .detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; }
+    .d-tile { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:9px 11px; }
+    .d-label { font-size:.75rem; color:var(--muted); }
+    .d-val { font-size:1rem; font-weight:700; margin-top:2px; }
+    .d-sub { font-size:.78rem; color:var(--muted); margin-top:2px; }
+    .forecast-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .f-chip { font-size:.78rem; padding:4px 9px; border-radius:999px; font-weight:600; }
 
     .t-ice   { background:#1e1b4b; color:#eef2ff; }
     .t-cold  { background:#1d4ed8; color:#eff6ff; }
@@ -35,6 +45,10 @@
     .t-warm  { background:#f59e0b; color:#1e293b; }
     .t-hot   { background:#dc2626; color:#fef2f2; }
     .t-none  { background:#e2e8f0; color:#475569; }
+
+    .legend { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:12px; }
+    .legend-item { font-size:.74rem; font-weight:600; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+    .stale-badge { display:inline-block; margin-left:6px; padding:2px 7px; font-size:.72rem; font-weight:600; color:#9a3412; background:#ffedd5; border:1px solid #fdba74; border-radius:999px; }
 
     .meta, .city-zone { color:var(--muted); font-size:.84rem; }
     svg { width:100%; height:110px; margin-top:10px; display:block; }
@@ -54,7 +68,7 @@
   <div class="app">
     <header>
       <h1>Température de l'eau</h1>
-      <p class="sub" id="sub">Recherche rapide, favoris locaux et courbe indicative sur 7 jours.</p>
+      <p class="sub" id="sub">Recherche rapide, favoris locaux et courbe indicative sur 7 jours. <span id="stale-warning" class="stale-badge" hidden>⚠ Données &gt; 24 h</span></p>
       <input id="q" type="search" placeholder="Ex. Rimini, Tropea, Split, Athènes, Tunis..." autocomplete="off" />
       <div class="filters" id="filters"></div>
     </header>
@@ -67,11 +81,11 @@
     </section>
     <section class="detail" id="detail"></section>
     <section class="list" id="list"></section>
-<section class="legend" aria-label="Légende des températures">
+    <section class="legend" aria-label="Légende des températures">
       <span class="legend-item t-ice">&lt; 5° glaciale</span>
       <span class="legend-item t-cold">5–15° froide</span>
       <span class="legend-item t-cool">16–18° fraîche</span>
-      <span class="legend-item t-fresh">19–20° modérée</span>
+      <span class="legend-item t-fresh">19–20° tempérée</span>
       <span class="legend-item t-mild">21–22° douce</span>
       <span class="legend-item t-warm">23–24° agréable</span>
       <span class="legend-item t-hot">25°+ chaude</span>
@@ -89,36 +103,131 @@
     ];
     const FAV_KEY = "eau_perso_favs_v1", GROUPS = ["Toutes","Favoris","Italie","France","Espagne","Grèce","Autres"];
     let activeGroup = "Toutes", selectedId = null, nearestId = null;
+    const detailCache = new Map();
+
     const getFavs = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch { return []; } };
     const setFavs = (a) => { try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch {} };
+
     function series7d(p) {
       const seed = String(p.id || p.name).split("").reduce((a,c) => a + c.charCodeAt(0), 0);
       const base = Number(p.temp ?? 15);
       return Array.from({length:7}, (_,i) => Number((base + Math.sin(seed + i*.85)*.65 - (6-i)*.08).toFixed(1)));
     }
-function tempClass(temp) {
-  if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
-  if (temp < 5) return "t-ice";
-  if (temp < 16) return "t-cold";   // 5–15°
-  if (temp < 19) return "t-cool";   // 16–18°
-  if (temp < 21) return "t-fresh";  // 19–20°
-  if (temp < 23) return "t-mild";   // 21–22°
-  if (temp < 25) return "t-warm";   // 23–24°
-  return "t-hot";                   // 25°+
-}
+
+    function tempClass(temp) {
+      if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
+      if (temp < 5) return "t-ice";
+      if (temp < 16) return "t-cold";
+      if (temp < 19) return "t-cool";
+      if (temp < 21) return "t-fresh";
+      if (temp < 23) return "t-mild";
+      if (temp < 25) return "t-warm";
+      return "t-hot";
+    }
+
+    function checkDataAge(updatedAtStr) {
+      const badge = document.getElementById("stale-warning");
+      if (!badge || !updatedAtStr) return;
+      const parsed = new Date(updatedAtStr.replace(" ", "T"));
+      if (Number.isNaN(parsed.getTime())) return;
+      const hoursOld = (Date.now() - parsed.getTime()) / (1000 * 60 * 60);
+      badge.hidden = !(hoursOld > 24);
+      if (hoursOld > 24) badge.textContent = `⚠ Données anciennes (${Math.floor(hoursOld)} h)`;
+    }
+
     function renderFilters() {
       const el = document.getElementById("filters");
       el.innerHTML = GROUPS.map(g => `<button class="chip ${g===activeGroup?"active":""}" data-g="${g}">${g}</button>`).join("");
       el.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeGroup = b.dataset.g; renderFilters(); renderList(); });
     }
-    function renderDetail() {
+
+    async function fetchExtraDetails(p) {
+      if (p.detail) return p.detail;
+      if (detailCache.has(p.id)) return detailCache.get(p.id);
+      if (typeof p.lat !== "number" || typeof p.lon !== "number") return null;
+
+      try {
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m&timezone=auto`;
+        const marineUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${p.lat}&longitude=${p.lon}&current=wave_height,wave_period&daily=sea_surface_temperature_max&timezone=auto&forecast_days=4`;
+        const [wRes, mRes] = await Promise.all([fetch(weatherUrl), fetch(marineUrl)]);
+        const w = wRes.ok ? await wRes.json() : null;
+        const m = mRes.ok ? await mRes.json() : null;
+
+        const forecast = [];
+        const dates = m?.daily?.time || [];
+        const temps = m?.daily?.sea_surface_temperature_max || [];
+        for (let i = 1; i < Math.min(dates.length, 4); i++) {
+          forecast.push({ label: `J+${i}`, temp: typeof temps[i] === "number" ? temps[i] : null });
+        }
+
+        const out = {
+          air_temp: w?.current?.temperature_2m ?? null,
+          feels_like: w?.current?.apparent_temperature ?? null,
+          wind_kmh: w?.current?.wind_speed_10m != null ? Math.round(w.current.wind_speed_10m) : null,
+          wind_dir: w?.current?.wind_direction_10m != null ? `${Math.round(w.current.wind_direction_10m)}°` : null,
+          wave_m: m?.current?.wave_height ?? null,
+          wave_period_s: m?.current?.wave_period ?? null,
+          water_forecast: forecast
+        };
+        detailCache.set(p.id, out);
+        return out;
+      } catch {
+        return null;
+      }
+    }
+
+    async function renderDetail() {
       const el = document.getElementById("detail"), p = PLACES.find(x => x.id === selectedId);
       if (!p) { el.classList.remove("open"); return; }
       const vals = series7d(p), min = Math.min(...vals), max = Math.max(...vals), span = Math.max(.5, max - min);
       const pts = vals.map((v,i) => `${18+i*92},${(84-((v-min)/span)*58).toFixed(1)}`).join(" ");
+      const d = p.detail || detailCache.get(p.id) || {};
+
       el.classList.add("open");
-      el.innerHTML = `<div class="detail-top"><div><strong>${p.name}</strong> <span class="city-zone">— ${p.country||""}</span><div class="meta">${p.zone||""} · 7j : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C</div></div><div class="temp-big ${tempClass(p.temp)}">${typeof p.temp === "number" ? `${p.temp.toFixed(1)} °C` : "—"}</div></div><svg viewBox="0 0 600 105"><polyline fill="none" stroke="#0284c7" stroke-width="3.5" points="${pts}" />${vals.map((v,i)=>{const[x,y]=pts.split(" ")[i].split(",");return`<circle cx="${x}" cy="${y}" r="4.5" fill="#0369a1"/><text x="${x}" y="101" text-anchor="middle" font-size="11" fill="#64748b">J-${6-i}</text>`;}).join("")}</svg>`;
+      el.innerHTML = `
+        <div class="detail-top">
+          <div>
+            <strong>${p.name}</strong> <span class="city-zone">— ${p.country||""}</span>
+            <div class="meta">${p.zone||""} · 7j : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C</div>
+          </div>
+          <div class="detail-head-right">
+            <div class="temp-big ${tempClass(p.temp)}">${typeof p.temp === "number" ? `${p.temp.toFixed(1)} °C` : "—"}</div>
+            <button type="button" class="close-detail" id="btn-close-detail" aria-label="Fermer le détail">✕</button>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="d-tile"><div class="d-label">Air extérieur</div><div class="d-val">${d.air_temp != null ? `${d.air_temp} °C` : "—"}</div><div class="d-sub">${d.feels_like != null ? `Ressenti ${d.feels_like} °C` : "Chargement..."}</div></div>
+          <div class="d-tile"><div class="d-label">Vent</div><div class="d-val">${d.wind_kmh != null ? `${d.wind_kmh} km/h` : "—"}</div><div class="d-sub">${d.wind_dir ? `Cap ${d.wind_dir}` : "—"}</div></div>
+          <div class="d-tile"><div class="d-label">Vagues</div><div class="d-val">${d.wave_m != null ? `${Number(d.wave_m).toFixed(1)} m` : "—"}</div><div class="d-sub">${d.wave_period_s != null ? `Période ${d.wave_period_s} s` : "—"}</div></div>
+          <div class="d-tile"><div class="d-label">Eau (référence)</div><div class="d-val">${typeof p.temp === "number" ? `${p.temp.toFixed(1)} °C` : "—"}</div><div class="d-sub">Source data.json</div></div>
+        </div>
+        <div class="forecast-row" id="forecast-row"></div>
+        <svg viewBox="0 0 600 105"><polyline fill="none" stroke="#0284c7" stroke-width="3.5" points="${pts}" />${vals.map((v,i)=>{const[x,y]=pts.split(" ")[i].split(",");return`<circle cx="${x}" cy="${y}" r="4.5" fill="#0369a1"/><text x="${x}" y="101" text-anchor="middle" font-size="11" fill="#64748b">J-${6-i}</text>`;}).join("")}</svg>
+      `;
+      document.getElementById("btn-close-detail").onclick = () => { selectedId = null; renderDetail(); };
+
+      const extra = await fetchExtraDetails(p);
+      if (selectedId !== p.id || !extra) return;
+
+      const tiles = el.querySelectorAll(".d-tile");
+      if (tiles[0]) {
+        tiles[0].querySelector(".d-val").textContent = extra.air_temp != null ? `${extra.air_temp} °C` : "—";
+        tiles[0].querySelector(".d-sub").textContent = extra.feels_like != null ? `Ressenti ${extra.feels_like} °C` : "Indisponible";
+      }
+      if (tiles[1]) {
+        tiles[1].querySelector(".d-val").textContent = extra.wind_kmh != null ? `${extra.wind_kmh} km/h` : "—";
+        tiles[1].querySelector(".d-sub").textContent = extra.wind_dir ? `Cap ${extra.wind_dir}` : "—";
+      }
+      if (tiles[2]) {
+        tiles[2].querySelector(".d-val").textContent = extra.wave_m != null ? `${Number(extra.wave_m).toFixed(1)} m` : "—";
+        tiles[2].querySelector(".d-sub").textContent = extra.wave_period_s != null ? `Période ${extra.wave_period_s} s` : "—";
+      }
+      const fRow = document.getElementById("forecast-row");
+      if (fRow && Array.isArray(extra.water_forecast) && extra.water_forecast.length) {
+        fRow.innerHTML = extra.water_forecast.map(item => `<span class="f-chip ${tempClass(item.temp)}">${item.label} : ${typeof item.temp === "number" ? `${item.temp.toFixed(1)} °C` : "—"}</span>`).join("");
+      }
     }
+
     function renderList() {
       const q = (document.getElementById("q").value || "").trim().toLowerCase(), favSet = new Set(getFavs());
       const rows = PLACES.filter(p => {
@@ -134,6 +243,7 @@ function tempClass(temp) {
       list.querySelectorAll(".row").forEach(r => r.onclick = () => { selectedId = r.dataset.id; renderDetail(); });
       list.querySelectorAll(".fav-btn").forEach(b => b.onclick = e => { e.stopPropagation(); const n = new Set(getFavs()); n.has(b.dataset.fav)?n.delete(b.dataset.fav):n.add(b.dataset.fav); setFavs([...n]); renderList(); });
     }
+
     const distKm = (a,b,c,d) => { const r=x=>x*Math.PI/180, h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2; return 2*6371*Math.atan2(Math.sqrt(h),Math.sqrt(1-h)); };
     function locateNearestSea() {
       const title = document.getElementById("nearest-title"), sub = document.getElementById("nearest-sub");
@@ -149,6 +259,7 @@ function tempClass(temp) {
         sub.textContent = `${best.country||""} · ${best.zone||""} · ~${Math.round(bestKm)} km`;
       }, () => { sub.textContent = "Position refusée ou indisponible."; }, { enableHighAccuracy:false, timeout:10000, maximumAge:600000 });
     }
+
     async function loadPlaces() {
       try {
         const res = await fetch("./data.json", { cache:"no-store" });
@@ -156,10 +267,14 @@ function tempClass(temp) {
         const j = await res.json(), arr = Array.isArray(j) ? j : j.places;
         if (Array.isArray(arr) && arr.length) {
           PLACES.length = 0; PLACES.push(...arr);
-          if (j.updated_at) document.getElementById("sub").textContent = `Mise à jour : ${j.updated_at} · Favoris locaux et courbe indicative.`;
+          if (j.updated_at) {
+            document.getElementById("sub").firstChild.textContent = `Mise à jour : ${j.updated_at} · Favoris locaux et courbe indicative. `;
+            checkDataAge(j.updated_at);
+          }
         }
       } catch {}
     }
+
     document.getElementById("btn-locate").addEventListener("click", e => { e.stopPropagation(); locateNearestSea(); });
     document.getElementById("nearest").addEventListener("click", () => { if (nearestId) { selectedId = nearestId; renderDetail(); } });
     document.getElementById("q").addEventListener("input", renderList);
