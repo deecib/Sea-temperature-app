@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-20 13:06",
   "places": [
     {
       "id": "trieste",
@@ -17,7 +17,7 @@
       "zone": "Vénétie — Adriatique",
       "lat": 45.41,
       "lon": 12.36,
-      "temp": 10.0
+      "temp": 10.1
     },
     {
       "id": "jesolo",
@@ -26,7 +26,7 @@
       "zone": "Vénétie — Adriatique",
       "lat": 45.53,
       "lon": 12.64,
-      "temp": 10.2
+      "temp": 9.9
     },
     {
       "id": "ravenne",
@@ -35,7 +35,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.42,
       "lon": 12.2,
-      "temp": 9.4
+      "temp": 9.5
     },
     {
       "id": "rimini",
@@ -62,7 +62,7 @@
       "zone": "Marches",
       "lat": 43.62,
       "lon": 13.52,
-      "temp": 13.0
+      "temp": 13.1
     },
     {
       "id": "pescara",
@@ -161,7 +161,7 @@
       "zone": "Campanie",
       "lat": 40.74,
       "lon": 13.94,
-      "temp": 17.6
+      "temp": 17.7
     },
     {
       "id": "sperlonga",
@@ -215,7 +215,7 @@
       "zone": "Ligurie",
       "lat": 44.3,
       "lon": 9.21,
-      "temp": 16.6
+      "temp": 16.5
     },
     {
       "id": "genes",
@@ -224,7 +224,7 @@
       "zone": "Ligurie",
       "lat": 44.41,
       "lon": 8.93,
-      "temp": 16.5
+      "temp": 16.4
     },
     {
       "id": "sanremo",
@@ -323,7 +323,7 @@
       "zone": "Mer du Nord",
       "lat": 51.1,
       "lon": 2.59,
-      "temp": 9.0
+      "temp": 8.9
     },
     {
       "id": "dunkerque",
@@ -332,7 +332,7 @@
       "zone": "Mer du Nord",
       "lat": 51.04,
       "lon": 2.38,
-      "temp": 10.2
+      "temp": 10.1
     },
     {
       "id": "etretat",
@@ -359,7 +359,7 @@
       "zone": "Atlantique",
       "lat": 43.48,
       "lon": -1.56,
-      "temp": 13.7
+      "temp": 13.6
     },
     {
       "id": "collioure",
@@ -377,7 +377,7 @@
       "zone": "Méditerranée",
       "lat": 43.53,
       "lon": 3.93,
-      "temp": 13.0
+      "temp": 12.9
     },
     {
       "id": "marseille",
@@ -404,7 +404,7 @@
       "zone": "Méditerranée",
       "lat": 43.12,
       "lon": 5.93,
-      "temp": 15.5
+      "temp": 15.4
     },
     {
       "id": "saint-tropez",
@@ -422,7 +422,7 @@
       "zone": "Côte d'Azur",
       "lat": 43.55,
       "lon": 7.02,
-      "temp": 16.3
+      "temp": 16.1
     },
     {
       "id": "nice",
@@ -431,7 +431,7 @@
       "zone": "Côte d'Azur",
       "lat": 43.7,
       "lon": 7.27,
-      "temp": 16.3
+      "temp": 15.9
     },
     {
       "id": "ajaccio",
@@ -449,7 +449,7 @@
       "zone": "Corse — Méditerranée",
       "lat": 41.39,
       "lon": 9.16,
-      "temp": 16.9
+      "temp": 17.0
     },
     {
       "id": "barcelone",
@@ -512,7 +512,7 @@
       "zone": "Baléares — Méditerranée",
       "lat": 39.57,
       "lon": 2.65,
-      "temp": 16.6
+      "temp": 16.5
     },
     {
       "id": "ibiza",
@@ -548,7 +548,7 @@
       "zone": "Adriatique",
       "lat": 45.53,
       "lon": 13.57,
-      "temp": 12.3
+      "temp": 12.4
     },
     {
       "id": "split",
@@ -638,7 +638,7 @@
       "zone": "Méditerranée orientale",
       "lat": 35.34,
       "lon": 25.14,
-      "temp": 18.2
+      "temp": 18.3
     },
     {
       "id": "rhodes",
@@ -665,7 +665,7 @@
       "zone": "Méditerranée orientale",
       "lat": 36.89,
       "lon": 30.71,
-      "temp": 20.2
+      "temp": 20.1
     },
     {
       "id": "bodrum",
@@ -728,7 +728,7 @@
       "zone": "Méditerranée",
       "lat": 36.75,
       "lon": 3.06,
-      "temp": 18.2
+      "temp": 18.3
     },
     {
       "id": "tanger",
