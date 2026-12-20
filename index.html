@@ -1,486 +1,174 @@
-<!doctype html>
+!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Température de la mer</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.jpg" />
+
+  <title>Température de l'eau — Perso</title>
   <style>
-    * { box-sizing: border-box; }
-    :root {
-      --bg: #0b1220;
-      --card: #131c2e;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --border: #24324a;
-      --accent: #38bdf8;
-    }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-    }
-    .app { max-width: 760px; margin: 0 auto; }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    h1 { margin: 0; font-size: 1.35rem; }
-    .toolbar { display: flex; gap: 8px; align-items: center; }
-    .btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: .88rem;
-      cursor: pointer;
-    }
-    .btn.active { border-color: var(--accent); color: var(--accent); }
+    :root { --bg:#eef5f9; --card:#fff; --text:#0f172a; --muted:#475569; --accent:#0284c7; --accent-soft:#e0f2fe; --border:#cbd5e1; --fav:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:14px; }
+    .app { max-width:680px; margin:0 auto; }
+    header, .nearest, .detail, .list { background:var(--card); border-radius:18px; box-shadow:0 4px 16px rgba(15,23,42,.06); margin-bottom:12px; }
+    header { padding:16px; }
+    h1 { margin:0 0 4px; font-size:1.3rem; }
+    .sub { margin:0 0 12px; color:var(--muted); font-size:.88rem; }
+    input[type="search"] { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); font-size:1rem; outline:none; }
+    .filters { display:flex; gap:8px; overflow-x:auto; padding-top:10px; scrollbar-width:none; }
+    .chip { border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:999px; padding:6px 12px; font-size:.85rem; cursor:pointer; white-space:nowrap; }
+    .chip.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .nearest { padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; cursor:pointer; }
+    .nearest-btn { border:1px solid var(--border); background:var(--accent-soft); color:#0369a1; border-radius:999px; padding:7px 12px; font-size:.85rem; font-weight:600; cursor:pointer; white-space:nowrap; }
+    .detail { padding:16px; display:none; }
+    .detail.open { display:block; }
+    .detail-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .temp-big { font-size:2rem; font-weight:700; padding:6px 12px; border-radius:999px; display:inline-block; }
 
-    .list { display: grid; gap: 8px; }
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-    }
-    .row:hover { border-color: var(--accent); }
-    .row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .fav-btn {
-      background: none;
-      border: none;
-      color: #facc15;
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 0 4px;
-    }
-    .city-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .temp-pill {
-      font-weight: 700;
-      font-size: .9rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .t-ice   { background:#1e1b4b; color:#eef2ff; }
+    .t-cold  { background:#1d4ed8; color:#eff6ff; }
+    .t-cool  { background:#0284c7; color:#f0f9ff; }
+    .t-fresh { background:#0d9488; color:#f0fdf4; }
+    .t-mild  { background:#16a34a; color:#f0fdf4; }
+    .t-warm  { background:#f59e0b; color:#1e293b; }
+    .t-hot   { background:#dc2626; color:#fef2f2; }
+    .t-none  { background:#e2e8f0; color:#475569; }
 
-    /* Couleurs de température */
-    .t-ice   { background: #e0f2fe; color: #0369a1; }
-    .t-cold  { background: #dbeafe; color: #1d4ed8; }
-    .t-cool  { background: #cffafe; color: #0e7490; }
-    .t-fresh { background: #ccfbf1; color: #0f766e; }
-    .t-mild  { background: #dcfce7; color: #15803d; }
-    .t-warm  { background: #fef9c3; color: #a16207; }
-    .t-hot   { background: #fee2e2; color: #b91c1c; }
-    .t-none  { background: #334155; color: #cbd5e1; }
-
-    /* Légende */
-    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
-    .legend-item { font-size: .74rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-
-    .stale-badge {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 2px 7px;
-      font-size: .7rem;
-      font-weight: 600;
-      color: #9a3412;
-      background: #ffedd5;
-      border: 1px solid #fdba74;
-      border-radius: 999px;
-    }
-
-    footer {
-      margin-top: 14px;
-      text-align: center;
-      color: var(--muted);
-      font-size: .82rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      align-items: center;
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-
-    /* Panneau détail */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, .72);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
-      z-index: 40;
-    }
-    .backdrop.open { display: flex; }
-    .sheet {
-      width: 100%;
-      max-width: 640px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .sheet-title { margin: 0; font-size: 1.25rem; }
-    .verdict { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
-    .temp-big {
-      display: inline-block;
-      font-size: 1.5rem;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tile {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .tile-label { font-size: .75rem; color: var(--muted); }
-    .tile-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
-    .tile-sub { font-size: .78rem; color: var(--muted); margin-top: 2px; }
-
-    .forecast-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .forecast-chip {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: .82rem;
-    }
-    .sheet-meta {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: .78rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .meta, .city-zone { color:var(--muted); font-size:.84rem; }
+    svg { width:100%; height:110px; margin-top:10px; display:block; }
+    .list { overflow:hidden; margin-bottom:0; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; border-bottom:1px solid #e2e8f0; cursor:pointer; }
+    .row:last-child { border-bottom:0; }
+    .city-name { font-weight:600; }
+    .right { display:flex; align-items:center; gap:10px; }
+    .temp-pill { font-weight:700; padding:5px 10px; border-radius:999px; font-size:.9rem; }
+    .fav-btn { border:0; background:transparent; font-size:1.3rem; cursor:pointer; color:#94a3b8; }
+    .fav-btn.active { color:var(--fav); }
+    footer { text-align:center; color:var(--muted); font-size:.78rem; margin-top:12px; line-height:1.4; }
+    a { color:var(--accent); }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <h1>Température de la mer</h1>
-      <div class="toolbar">
-        <button id="filter-all" class="btn active" type="button">Tous</button>
-        <button id="filter-favs" class="btn" type="button">Favoris</button>
-      </div>
+      <h1>Température de l'eau</h1>
+      <p class="sub" id="sub">Recherche rapide, favoris locaux et courbe indicative sur 7 jours.</p>
+      <input id="q" type="search" placeholder="Ex. Rimini, Tropea, Split, Athènes, Tunis..." autocomplete="off" />
+      <div class="filters" id="filters"></div>
     </header>
-
-    <main id="places-list" class="list" aria-live="polite"></main>
-
-    <section class="legend" aria-label="Légende des températures">
+    <section class="nearest" id="nearest">
+      <div>
+        <div class="city-name" id="nearest-title">Mer la plus proche</div>
+        <div class="city-zone" id="nearest-sub">Optionnel : utilisez votre position pour trouver la côte la plus proche.</div>
+      </div>
+      <button class="nearest-btn" id="btn-locate" type="button">Me localiser</button>
+    </section>
+    <section class="detail" id="detail"></section>
+    <section class="list" id="list"></section>
+<section class="legend" aria-label="Légende des températures">
       <span class="legend-item t-ice">&lt; 5° glaciale</span>
       <span class="legend-item t-cold">5–15° froide</span>
       <span class="legend-item t-cool">16–18° fraîche</span>
-      <span class="legend-item t-fresh">19–20° tempérée</span>
+      <span class="legend-item t-fresh">19–20° modérée</span>
       <span class="legend-item t-mild">21–22° douce</span>
       <span class="legend-item t-warm">23–24° agréable</span>
       <span class="legend-item t-hot">25°+ chaude</span>
     </section>
-
     <footer>
-      <span id="updated-at">Mise à jour : —</span>
-      <span id="stale-warning" class="stale-badge" hidden>⚠ Données &gt; 24 h</span>
-      <span>·</span>
-      <a href="https://www.cabaigne.net/" target="_blank" rel="noopener noreferrer">Consulter Cabaigne</a>
+      Mise à jour quotidienne via Open-Meteo Marine (secours local si hors ligne).<br />
+      <a href="https://www.cabaigne.net/" target="_blank" rel="noopener noreferrer">Consulter Ça Baigne</a>
     </footer>
   </div>
-
-  <div id="detail-backdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-    <div class="sheet">
-      <div class="sheet-head">
-        <div>
-          <h2 id="detail-title" class="sheet-title">Spot</h2>
-          <p id="detail-verdict" class="verdict"></p>
-        </div>
-        <div class="toolbar">
-          <button id="detail-fav" class="btn" type="button">★ Favori</button>
-          <button id="detail-close" class="btn" type="button" aria-label="Fermer">✕</button>
-        </div>
-      </div>
-
-      <div id="detail-temp-big" class="temp-big t-none">— °C</div>
-
-      <div class="grid-4">
-        <div class="tile">
-          <div class="tile-label">Eau actuelle</div>
-          <div id="d-water" class="tile-val">—</div>
-          <div id="d-water-band" class="tile-sub">—</div>
-        </div>
-        <div class="tile">
-          <div class="tile-label">Air extérieur</div>
-          <div id="d-air" class="tile-val">—</div>
-          <div id="d-feels" class="tile-sub">—</div>
-        </div>
-        <div class="tile">
-          <div class="tile-label">Vent</div>
-          <div id="d-wind" class="tile-val">—</div>
-          <div id="d-wind-dir" class="tile-sub">—</div>
-        </div>
-        <div class="tile">
-          <div class="tile-label">Vagues</div>
-          <div id="d-wave" class="tile-val">—</div>
-          <div id="d-wave-period" class="tile-sub">—</div>
-        </div>
-      </div>
-
-      <div>
-        <strong style="font-size:.9rem;">Prévisions de l'eau</strong>
-        <div id="d-forecast" class="forecast-list"></div>
-      </div>
-
-      <div class="sheet-meta">
-        <span>Modèle : Open-Meteo Marine (estimation)</span>
-        <a id="d-ext-link" href="https://www.cabaigne.net/" target="_blank" rel="noopener noreferrer">Vérifier ailleurs</a>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const FAV_KEY = "sea_temp_favs_v1";
-    const FALLBACK_DATA = {
-      updated_at: "2026-12-20 14:00",
-      places: [
-        {
-          name: "Ostende",
-          temp: 9.2,
-          detail: { air_temp: 8, feels_like: 5, wind_kmh: 22, wind_dir: "O", wave_m: 1.1, wave_period_s: 6, water_forecast: [{ label: "Demain", temp: 9.0 }, { label: "J+2", temp: 8.8 }] }
-        }
-      ]
-    };
-
-    let state = { places: [], updated_at: "", onlyFavs: false, selectedName: null, lastFocus: null };
-
-    function tempClass(temp) {
-      if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
-      if (temp < 5) return "t-ice";
-      if (temp < 16) return "t-cold";
-      if (temp < 19) return "t-cool";
-      if (temp < 21) return "t-fresh";
-      if (temp < 23) return "t-mild";
-      if (temp < 25) return "t-warm";
-      return "t-hot";
+    const PLACES = [
+      { id:"trieste", name:"Trieste", country:"Italie", zone:"Frioul-Vénétie Julienne", lat:45.65, lon:13.77, temp:10.7 },
+      { id:"rimini", name:"Rimini", country:"Italie", zone:"Émilie-Romagne", lat:44.06, lon:12.57, temp:10.0 },
+      { id:"ostende", name:"Ostende", country:"Belgique", zone:"Mer du Nord", lat:51.23, lon:2.93, temp:8.4 }
+    ];
+    const FAV_KEY = "eau_perso_favs_v1", GROUPS = ["Toutes","Favoris","Italie","France","Espagne","Grèce","Autres"];
+    let activeGroup = "Toutes", selectedId = null, nearestId = null;
+    const getFavs = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch { return []; } };
+    const setFavs = (a) => { try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch {} };
+    function series7d(p) {
+      const seed = String(p.id || p.name).split("").reduce((a,c) => a + c.charCodeAt(0), 0);
+      const base = Number(p.temp ?? 15);
+      return Array.from({length:7}, (_,i) => Number((base + Math.sin(seed + i*.85)*.65 - (6-i)*.08).toFixed(1)));
     }
-
-    function tempLabel(temp) {
-      const map = {
-        "t-ice": "glaciale", "t-cold": "froide", "t-cool": "fraîche",
-        "t-fresh": "tempérée", "t-mild": "douce", "t-warm": "agréable", "t-hot": "chaude"
-      };
-      return map[tempClass(temp)] || "—";
+function tempClass(temp) {
+  if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
+  if (temp < 5) return "t-ice";
+  if (temp < 16) return "t-cold";   // 5–15°
+  if (temp < 19) return "t-cool";   // 16–18°
+  if (temp < 21) return "t-fresh";  // 19–20°
+  if (temp < 23) return "t-mild";   // 21–22°
+  if (temp < 25) return "t-warm";   // 23–24°
+  return "t-hot";                   // 25°+
+}
+    function renderFilters() {
+      const el = document.getElementById("filters");
+      el.innerHTML = GROUPS.map(g => `<button class="chip ${g===activeGroup?"active":""}" data-g="${g}">${g}</button>`).join("");
+      el.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeGroup = b.dataset.g; renderFilters(); renderList(); });
     }
-
-    function getFavs() {
-      try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); }
-      catch { return new Set(); }
+    function renderDetail() {
+      const el = document.getElementById("detail"), p = PLACES.find(x => x.id === selectedId);
+      if (!p) { el.classList.remove("open"); return; }
+      const vals = series7d(p), min = Math.min(...vals), max = Math.max(...vals), span = Math.max(.5, max - min);
+      const pts = vals.map((v,i) => `${18+i*92},${(84-((v-min)/span)*58).toFixed(1)}`).join(" ");
+      el.classList.add("open");
+      el.innerHTML = `<div class="detail-top"><div><strong>${p.name}</strong> <span class="city-zone">— ${p.country||""}</span><div class="meta">${p.zone||""} · 7j : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C</div></div><div class="temp-big ${tempClass(p.temp)}">${typeof p.temp === "number" ? `${p.temp.toFixed(1)} °C` : "—"}</div></div><svg viewBox="0 0 600 105"><polyline fill="none" stroke="#0284c7" stroke-width="3.5" points="${pts}" />${vals.map((v,i)=>{const[x,y]=pts.split(" ")[i].split(",");return`<circle cx="${x}" cy="${y}" r="4.5" fill="#0369a1"/><text x="${x}" y="101" text-anchor="middle" font-size="11" fill="#64748b">J-${6-i}</text>`;}).join("")}</svg>`;
     }
-
-    function toggleFav(name) {
-      const favs = getFavs();
-      if (favs.has(name)) favs.delete(name); else favs.add(name);
-      localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
-      renderList();
-      if (state.selectedName === name) syncDetailFavButton();
-    }
-
-    function checkDataAge(updatedAtStr) {
-      const badge = document.getElementById("stale-warning");
-      if (!badge || !updatedAtStr) return;
-      const parsed = new Date(updatedAtStr.replace(" ", "T"));
-      if (Number.isNaN(parsed.getTime())) return;
-      const hoursOld = (Date.now() - parsed.getTime()) / (1000 * 60 * 60);
-      if (hoursOld > 24) {
-        badge.hidden = false;
-        badge.textContent = `⚠ Données anciennes (${Math.floor(hoursOld)} h)`;
-      } else {
-        badge.hidden = true;
-      }
-    }
-
-    function buildVerdict(place) {
-      const t = place.temp;
-      const wind = place.detail?.wind_kmh;
-      if (typeof t !== "number" || Number.isNaN(t)) return "Relevé indisponible pour le moment.";
-      if (t >= 23 && (typeof wind !== "number" || wind < 20)) return "Conditions favorables pour une session prolongée.";
-      if (t >= 21) return "Eau douce : baignade confortable, surveille le vent à la sortie.";
-      if (t >= 19) return "Tempérée : plutôt adaptée à un bain actif ou une combinaison.";
-      return "Eau fraîche : session courte ou équipement thermique conseillé.";
-    }
-
     function renderList() {
-      const container = document.getElementById("places-list");
-      const favs = getFavs();
-      const items = state.onlyFavs ? state.places.filter(p => favs.has(p.name)) : state.places;
-
-      container.innerHTML = "";
-      if (!items.length) {
-        container.innerHTML = `<div class="row"><span class="city-name">${state.onlyFavs ? "Aucun favori enregistré." : "Aucun spot disponible."}</span></div>`;
-        return;
-      }
-
-      for (const place of items) {
-        const row = document.createElement("div");
-        row.className = "row";
-        row.tabIndex = 0;
-
-        const left = document.createElement("div");
-        left.className = "row-left";
-
-        const favBtn = document.createElement("button");
-        favBtn.type = "button";
-        favBtn.className = "fav-btn";
-        favBtn.textContent = favs.has(place.name) ? "★" : "☆";
-        favBtn.title = "Favori";
-        favBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(place.name); });
-
-        const nameEl = document.createElement("span");
-        nameEl.className = "city-name";
-        nameEl.textContent = place.name;
-
-        left.append(favBtn, nameEl);
-
-        const pill = document.createElement("span");
-        pill.className = `temp-pill ${tempClass(place.temp)}`;
-        pill.textContent = typeof place.temp === "number" ? `${place.temp.toFixed(1)} °C` : "—";
-
-        row.append(left, pill);
-        row.addEventListener("click", () => openDetail(place, row));
-        row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(place, row); } });
-        container.appendChild(row);
-      }
+      const q = (document.getElementById("q").value || "").trim().toLowerCase(), favSet = new Set(getFavs());
+      const rows = PLACES.filter(p => {
+        const c = p.country || "";
+        const okG = activeGroup==="Toutes" || (activeGroup==="Favoris" ? favSet.has(p.id) : activeGroup==="Autres" ? !["Italie","France","Espagne","Grèce"].includes(c) : c===activeGroup);
+        return okG && (!q || `${p.name} ${c} ${p.zone||""}`.toLowerCase().includes(q));
+      }).sort((a,b) => (favSet.has(a.id)?0:1)-(favSet.has(b.id)?0:1) || String(a.name).localeCompare(String(b.name),"fr"));
+      const list = document.getElementById("list");
+      list.innerHTML = rows.length ? rows.map(p => {
+        const fav = favSet.has(p.id);
+        return `<div class="row" data-id="${p.id}"><div><div class="city-name">${p.name}</div><div class="city-zone">${p.country||""} · ${p.zone||""}</div></div><div class="right"><span class="temp-pill ${tempClass(p.temp)}">${typeof p.temp==="number"?`${p.temp.toFixed(1)} °C`:"—"}</span><button class="fav-btn ${fav?"active":""}" data-fav="${p.id}">${fav?"★":"☆"}</button></div></div>`;
+      }).join("") : `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
+      list.querySelectorAll(".row").forEach(r => r.onclick = () => { selectedId = r.dataset.id; renderDetail(); });
+      list.querySelectorAll(".fav-btn").forEach(b => b.onclick = e => { e.stopPropagation(); const n = new Set(getFavs()); n.has(b.dataset.fav)?n.delete(b.dataset.fav):n.add(b.dataset.fav); setFavs([...n]); renderList(); });
     }
-
-    function syncDetailFavButton() {
-      const btn = document.getElementById("detail-fav");
-      const isFav = getFavs().has(state.selectedName);
-      btn.textContent = isFav ? "★ Favori" : "☆ Favori";
-      btn.classList.toggle("active", isFav);
+    const distKm = (a,b,c,d) => { const r=x=>x*Math.PI/180, h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2; return 2*6371*Math.atan2(Math.sqrt(h),Math.sqrt(1-h)); };
+    function locateNearestSea() {
+      const title = document.getElementById("nearest-title"), sub = document.getElementById("nearest-sub");
+      if (!navigator.geolocation) { sub.textContent = "Géolocalisation non supportée."; return; }
+      sub.textContent = "Recherche de votre position...";
+      navigator.geolocation.getCurrentPosition(pos => {
+        const pts = PLACES.filter(p => typeof p.lat==="number" && typeof p.lon==="number");
+        if (!pts.length) { sub.textContent = "Coordonnées indisponibles."; return; }
+        let best = pts[0], bestKm = distKm(pos.coords.latitude, pos.coords.longitude, best.lat, best.lon);
+        for (const p of pts.slice(1)) { const d = distKm(pos.coords.latitude, pos.coords.longitude, p.lat, p.lon); if (d < bestKm) { best = p; bestKm = d; } }
+        nearestId = best.id;
+        title.textContent = `Plus proche : ${best.name} (${typeof best.temp==="number"?`${best.temp.toFixed(1)} °C`:"—"})`;
+        sub.textContent = `${best.country||""} · ${best.zone||""} · ~${Math.round(bestKm)} km`;
+      }, () => { sub.textContent = "Position refusée ou indisponible."; }, { enableHighAccuracy:false, timeout:10000, maximumAge:600000 });
     }
-
-    function openDetail(place, triggerEl) {
-      state.selectedName = place.name;
-      state.lastFocus = triggerEl || document.activeElement;
-      const d = place.detail || {};
-      const cls = tempClass(place.temp);
-
-      document.getElementById("detail-title").textContent = place.name;
-      document.getElementById("detail-verdict").textContent = buildVerdict(place);
-
-      const big = document.getElementById("detail-temp-big");
-      big.className = `temp-big ${cls}`;
-      big.textContent = typeof place.temp === "number" ? `${place.temp.toFixed(1)} °C · ${tempLabel(place.temp)}` : "— °C";
-
-      document.getElementById("d-water").textContent = typeof place.temp === "number" ? `${place.temp.toFixed(1)} °C` : "—";
-      document.getElementById("d-water-band").textContent = `Tranche : ${tempLabel(place.temp)}`;
-      document.getElementById("d-air").textContent = typeof d.air_temp === "number" ? `${d.air_temp} °C` : "—";
-      document.getElementById("d-feels").textContent = typeof d.feels_like === "number" ? `Ressenti ${d.feels_like} °C` : "Ressenti —";
-      document.getElementById("d-wind").textContent = typeof d.wind_kmh === "number" ? `${d.wind_kmh} km/h` : "—";
-      document.getElementById("d-wind-dir").textContent = d.wind_dir ? `Direction ${d.wind_dir}` : "Direction —";
-      document.getElementById("d-wave").textContent = typeof d.wave_m === "number" ? `${d.wave_m.toFixed(1)} m` : "—";
-      document.getElementById("d-wave-period").textContent = typeof d.wave_period_s === "number" ? `Période ${d.wave_period_s} s` : "Période —";
-
-      const forecastEl = document.getElementById("d-forecast");
-      forecastEl.innerHTML = "";
-      const list = Array.isArray(d.water_forecast) ? d.water_forecast : [];
-      if (!list.length) {
-        forecastEl.innerHTML = `<span class="tile-sub">Tendance non fournie dans data.json.</span>`;
-      } else {
-        for (const item of list) {
-          const chip = document.createElement("span");
-          chip.className = `forecast-chip ${tempClass(item.temp)}`;
-          chip.textContent = `${item.label} : ${typeof item.temp === "number" ? item.temp.toFixed(1) + " °C" : "—"}`;
-          forecastEl.appendChild(chip);
-        }
-      }
-
-      syncDetailFavButton();
-      document.getElementById("detail-backdrop").classList.add("open");
-      document.getElementById("detail-close").focus();
-    }
-
-    function closeDetail() {
-      document.getElementById("detail-backdrop").classList.remove("open");
-      state.selectedName = null;
-      if (state.lastFocus && typeof state.lastFocus.focus === "function") state.lastFocus.focus();
-    }
-
-    async function loadData() {
-      let data = FALLBACK_DATA;
+    async function loadPlaces() {
       try {
-        const res = await fetch("data.json", { cache: "no-store" });
-        if (res.ok) data = await res.json();
-      } catch { /* repli local */ }
-
-      state.places = Array.isArray(data.places) ? data.places : [];
-      state.updated_at = data.updated_at || "";
-      document.getElementById("updated-at").textContent = `Mise à jour : ${state.updated_at || "—"}`;
-      checkDataAge(state.updated_at);
-      renderList();
+        const res = await fetch("./data.json", { cache:"no-store" });
+        if (!res.ok) return;
+        const j = await res.json(), arr = Array.isArray(j) ? j : j.places;
+        if (Array.isArray(arr) && arr.length) {
+          PLACES.length = 0; PLACES.push(...arr);
+          if (j.updated_at) document.getElementById("sub").textContent = `Mise à jour : ${j.updated_at} · Favoris locaux et courbe indicative.`;
+        }
+      } catch {}
     }
-
-    document.getElementById("filter-all").addEventListener("click", () => {
-      state.onlyFavs = false;
-      document.getElementById("filter-all").classList.add("active");
-      document.getElementById("filter-favs").classList.remove("active");
-      renderList();
-    });
-    document.getElementById("filter-favs").addEventListener("click", () => {
-      state.onlyFavs = true;
-      document.getElementById("filter-favs").classList.add("active");
-      document.getElementById("filter-all").classList.remove("active");
-      renderList();
-    });
-    document.getElementById("detail-fav").addEventListener("click", () => {
-      if (state.selectedName) toggleFav(state.selectedName);
-    });
-    document.getElementById("detail-close").addEventListener("click", closeDetail);
-    document.getElementById("detail-backdrop").addEventListener("click", (e) => {
-      if (e.target.id === "detail-backdrop") closeDetail();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && state.selectedName) closeDetail();
-    });
-
+    document.getElementById("btn-locate").addEventListener("click", e => { e.stopPropagation(); locateNearestSea(); });
+    document.getElementById("nearest").addEventListener("click", () => { if (nearestId) { selectedId = nearestId; renderDetail(); } });
+    document.getElementById("q").addEventListener("input", renderList);
+    renderFilters(); renderList(); loadPlaces().then(() => { renderList(); if (selectedId) renderDetail(); });
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
-
-    loadData();
   </script>
 </body>
 </html>
