@@ -53,7 +53,14 @@ jobs:
                   print(f"Lot {start // batch_size + 1} ignoré (valeurs conservées): {e}")
               time.sleep(0.5)
 
-          data["updated_at"] = datetime.date.today().isoformat()
+          tz = datetime.timezone(datetime.timedelta(hours=1))
+try:
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/Brussels")
+except Exception:
+    pass
+data["updated_at"] = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M")
+
           with open("data.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False, indent=2)
               f.write("\n")
