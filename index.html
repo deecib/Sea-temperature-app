@@ -127,4 +127,39 @@
     }
     const distKm = (a,b,c,d) => { const r=x=>x*Math.PI/180, h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2; return 2*6371*Math.atan2(Math.sqrt(h),Math.sqrt(1-h)); };
     function locateNearestSea() {
-      const title
+      const title = document.getElementById("nearest-title"), sub = document.getElementById("nearest-sub");
+      if (!navigator.geolocation) { sub.textContent = "Géolocalisation non supportée."; return; }
+      sub.textContent = "Recherche de votre position...";
+      navigator.geolocation.getCurrentPosition(pos => {
+        const pts = PLACES.filter(p => typeof p.lat==="number" && typeof p.lon==="number");
+        if (!pts.length) { sub.textContent = "Coordonnées indisponibles."; return; }
+        let best = pts[0], bestKm = distKm(pos.coords.latitude, pos.coords.longitude, best.lat, best.lon);
+        for (const p of pts.slice(1)) { const d = distKm(pos.coords.latitude, pos.coords.longitude, p.lat, p.lon); if (d < bestKm) { best = p; bestKm = d; } }
+        nearestId = best.id;
+        title.textContent = `Plus proche : ${best.name} (${typeof best.temp==="number"?`${best.temp.toFixed(1)} °C`:"—"})`;
+        sub.textContent = `${best.country||""} · ${best.zone||""} · ~${Math.round(bestKm)} km`;
+      }, () => { sub.textContent = "Position refusée ou indisponible."; }, { enableHighAccuracy:false, timeout:10000, maximumAge:600000 });
+    }
+    async function loadPlaces() {
+      try {
+        const res = await fetch("./data.json", { cache:"no-store" });
+        if (!res.ok) return;
+        const j = await res.json(), arr = Array.isArray(j) ? j : j.places;
+        if (Array.isArray(arr) && arr.length) {
+          PLACES.length = 0; PLACES.push(...arr);
+          if (j.updated_at) document.getElementById("sub").textContent = `Mise à jour : ${j.updated_at} · Favoris locaux et courbe indicative.`;
+        }
+      } catch {}
+    }
+    document.getElementById("btn-locate").addEventListener("click", e => { e.stopPropagation(); locateNearestSea(); });
+    document.getElementById("nearest").addEventListener("click", () => { if (nearestId) { selectedId = nearestId; renderDetail(); } });
+    document.getElementById("q").addEventListener("input", renderList);
+    renderFilters(); renderList(); loadPlaces().then(() => { renderList(); if (selectedId) renderDetail(); });
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
