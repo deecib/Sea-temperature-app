@@ -8,7 +8,7 @@
       "zone": "Frioul-Vénétie Julienne",
       "lat": 45.65,
       "lon": 13.77,
-      "temp": 10.8
+      "temp": 10.9
     },
     {
       "id": "venise",
@@ -26,7 +26,7 @@
       "zone": "Vénétie — Adriatique",
       "lat": 45.53,
       "lon": 12.64,
-      "temp": 10.0
+      "temp": 10.2
     },
     {
       "id": "ravenne",
@@ -35,7 +35,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.42,
       "lon": 12.2,
-      "temp": 9.3
+      "temp": 9.4
     },
     {
       "id": "rimini",
@@ -44,7 +44,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.06,
       "lon": 12.57,
-      "temp": 10.2
+      "temp": 10.4
     },
     {
       "id": "riccione",
@@ -53,7 +53,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.0,
       "lon": 12.65,
-      "temp": 10.3
+      "temp": 10.5
     },
     {
       "id": "ancone",
@@ -62,7 +62,7 @@
       "zone": "Marches",
       "lat": 43.62,
       "lon": 13.52,
-      "temp": 12.8
+      "temp": 13.0
     },
     {
       "id": "pescara",
@@ -71,7 +71,7 @@
       "zone": "Abruzzes",
       "lat": 42.46,
       "lon": 14.21,
-      "temp": 13.1
+      "temp": 13.2
     },
     {
       "id": "vieste",
@@ -98,7 +98,7 @@
       "zone": "Salento",
       "lat": 40.15,
       "lon": 18.49,
-      "temp": 15.5
+      "temp": 15.6
     },
     {
       "id": "gallipoli",
@@ -116,7 +116,7 @@
       "zone": "Calabre",
       "lat": 38.68,
       "lon": 15.9,
-      "temp": 18.0
+      "temp": 18.1
     },
     {
       "id": "reggio-calabre",
@@ -215,7 +215,7 @@
       "zone": "Ligurie",
       "lat": 44.3,
       "lon": 9.21,
-      "temp": 16.5
+      "temp": 16.6
     },
     {
       "id": "genes",
@@ -233,7 +233,7 @@
       "zone": "Ligurie",
       "lat": 43.82,
       "lon": 7.78,
-      "temp": 16.3
+      "temp": 16.5
     },
     {
       "id": "palerme",
@@ -278,7 +278,7 @@
       "zone": "Sardaigne",
       "lat": 39.22,
       "lon": 9.12,
-      "temp": 16.4
+      "temp": 16.5
     },
     {
       "id": "alghero",
@@ -296,7 +296,7 @@
       "zone": "Sardaigne",
       "lat": 40.92,
       "lon": 9.5,
-      "temp": 16.0
+      "temp": 16.1
     },
     {
       "id": "ostende",
@@ -323,7 +323,7 @@
       "zone": "Mer du Nord",
       "lat": 51.1,
       "lon": 2.59,
-      "temp": 8.9
+      "temp": 9.0
     },
     {
       "id": "dunkerque",
@@ -350,7 +350,7 @@
       "zone": "Bretagne",
       "lat": 48.65,
       "lon": -2.03,
-      "temp": 11.5
+      "temp": 11.4
     },
     {
       "id": "biarritz",
@@ -359,7 +359,7 @@
       "zone": "Atlantique",
       "lat": 43.48,
       "lon": -1.56,
-      "temp": 13.6
+      "temp": 13.7
     },
     {
       "id": "collioure",
@@ -377,7 +377,7 @@
       "zone": "Méditerranée",
       "lat": 43.53,
       "lon": 3.93,
-      "temp": 12.9
+      "temp": 13.0
     },
     {
       "id": "marseille",
@@ -404,7 +404,7 @@
       "zone": "Méditerranée",
       "lat": 43.12,
       "lon": 5.93,
-      "temp": 15.4
+      "temp": 15.5
     },
     {
       "id": "saint-tropez",
@@ -422,7 +422,7 @@
       "zone": "Côte d'Azur",
       "lat": 43.55,
       "lon": 7.02,
-      "temp": 16.1
+      "temp": 16.3
     },
     {
       "id": "nice",
@@ -431,7 +431,7 @@
       "zone": "Côte d'Azur",
       "lat": 43.7,
       "lon": 7.27,
-      "temp": 16.0
+      "temp": 16.3
     },
     {
       "id": "ajaccio",
@@ -503,7 +503,7 @@
       "zone": "Costa del Sol",
       "lat": 36.51,
       "lon": -4.88,
-      "temp": 16.0
+      "temp": 15.9
     },
     {
       "id": "palma",
@@ -521,7 +521,7 @@
       "zone": "Baléares — Méditerranée",
       "lat": 38.91,
       "lon": 1.43,
-      "temp": 17.6
+      "temp": 17.5
     },
     {
       "id": "lisbonne",
@@ -539,7 +539,7 @@
       "zone": "Méditerranée centrale",
       "lat": 35.9,
       "lon": 14.51,
-      "temp": 18.8
+      "temp": 18.9
     },
     {
       "id": "piran",
@@ -548,7 +548,7 @@
       "zone": "Adriatique",
       "lat": 45.53,
       "lon": 13.57,
-      "temp": 12.6
+      "temp": 12.3
     },
     {
       "id": "split",
@@ -593,7 +593,7 @@
       "zone": "Ionienne",
       "lat": 39.87,
       "lon": 20.01,
-      "temp": 17.5
+      "temp": 17.6
     },
     {
       "id": "corfou",
@@ -611,7 +611,7 @@
       "zone": "Égée",
       "lat": 40.63,
       "lon": 22.94,
-      "temp": 10.4
+      "temp": 10.7
     },
     {
       "id": "athenes",
@@ -620,7 +620,7 @@
       "zone": "Égée",
       "lat": 37.82,
       "lon": 23.73,
-      "temp": 17.3
+      "temp": 17.5
     },
     {
       "id": "santorin",
@@ -629,7 +629,7 @@
       "zone": "Égée",
       "lat": 36.39,
       "lon": 25.46,
-      "temp": 18.0
+      "temp": 18.1
     },
     {
       "id": "heraklion",
@@ -638,7 +638,7 @@
       "zone": "Méditerranée orientale",
       "lat": 35.34,
       "lon": 25.14,
-      "temp": 18.1
+      "temp": 18.2
     },
     {
       "id": "rhodes",
@@ -656,7 +656,7 @@
       "zone": "Méditerranée orientale",
       "lat": 34.67,
       "lon": 33.04,
-      "temp": 18.2
+      "temp": 18.4
     },
     {
       "id": "antalya",
@@ -665,7 +665,7 @@
       "zone": "Méditerranée orientale",
       "lat": 36.89,
       "lon": 30.71,
-      "temp": 20.1
+      "temp": 20.2
     },
     {
       "id": "bodrum",
@@ -683,7 +683,7 @@
       "zone": "Égée",
       "lat": 38.42,
       "lon": 27.14,
-      "temp": 14.5
+      "temp": 14.7
     },
     {
       "id": "alexandrie",
@@ -692,7 +692,7 @@
       "zone": "Méditerranée orientale",
       "lat": 31.2,
       "lon": 29.92,
-      "temp": 20.1
+      "temp": 20.3
     },
     {
       "id": "tunis",
@@ -701,7 +701,7 @@
       "zone": "Méditerranée",
       "lat": 36.88,
       "lon": 10.33,
-      "temp": 17.3
+      "temp": 17.4
     },
     {
       "id": "sousse",
@@ -719,7 +719,7 @@
       "zone": "Méditerranée",
       "lat": 33.81,
       "lon": 10.85,
-      "temp": 16.1
+      "temp": 16.2
     },
     {
       "id": "alger",
@@ -728,7 +728,7 @@
       "zone": "Méditerranée",
       "lat": 36.75,
       "lon": 3.06,
-      "temp": 18.3
+      "temp": 18.2
     },
     {
       "id": "tanger",
