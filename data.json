@@ -8,7 +8,7 @@
       "zone": "Frioul-Vénétie Julienne",
       "lat": 45.65,
       "lon": 13.77,
-      "temp": 10.7
+      "temp": 10.8
     },
     {
       "id": "venise",
@@ -17,7 +17,7 @@
       "zone": "Vénétie — Adriatique",
       "lat": 45.41,
       "lon": 12.36,
-      "temp": 9.9
+      "temp": 10.0
     },
     {
       "id": "jesolo",
@@ -26,7 +26,7 @@
       "zone": "Vénétie — Adriatique",
       "lat": 45.53,
       "lon": 12.64,
-      "temp": 9.9
+      "temp": 10.0
     },
     {
       "id": "ravenne",
@@ -35,7 +35,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.42,
       "lon": 12.2,
-      "temp": 9.1
+      "temp": 9.3
     },
     {
       "id": "rimini",
@@ -44,7 +44,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.06,
       "lon": 12.57,
-      "temp": 10.0
+      "temp": 10.2
     },
     {
       "id": "riccione",
@@ -53,7 +53,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.0,
       "lon": 12.65,
-      "temp": 10.2
+      "temp": 10.3
     },
     {
       "id": "ancone",
@@ -161,7 +161,7 @@
       "zone": "Campanie",
       "lat": 40.74,
       "lon": 13.94,
-      "temp": 17.7
+      "temp": 17.6
     },
     {
       "id": "sperlonga",
@@ -206,7 +206,7 @@
       "zone": "Ligurie",
       "lat": 44.13,
       "lon": 9.71,
-      "temp": 16.4
+      "temp": 16.3
     },
     {
       "id": "portofino",
@@ -215,7 +215,7 @@
       "zone": "Ligurie",
       "lat": 44.3,
       "lon": 9.21,
-      "temp": 16.6
+      "temp": 16.5
     },
     {
       "id": "genes",
@@ -233,7 +233,7 @@
       "zone": "Ligurie",
       "lat": 43.82,
       "lon": 7.78,
-      "temp": 16.2
+      "temp": 16.3
     },
     {
       "id": "palerme",
@@ -296,7 +296,7 @@
       "zone": "Sardaigne",
       "lat": 40.92,
       "lon": 9.5,
-      "temp": 16.1
+      "temp": 16.0
     },
     {
       "id": "ostende",
@@ -377,7 +377,7 @@
       "zone": "Méditerranée",
       "lat": 43.53,
       "lon": 3.93,
-      "temp": 13.0
+      "temp": 12.9
     },
     {
       "id": "marseille",
@@ -386,7 +386,7 @@
       "zone": "Méditerranée",
       "lat": 43.3,
       "lon": 5.37,
-      "temp": 15.5
+      "temp": 15.4
     },
     {
       "id": "cassis",
@@ -485,7 +485,7 @@
       "zone": "Méditerranée",
       "lat": 38.34,
       "lon": -0.48,
-      "temp": 16.2
+      "temp": 16.1
     },
     {
       "id": "malaga",
@@ -494,7 +494,7 @@
       "zone": "Costa del Sol",
       "lat": 36.71,
       "lon": -4.42,
-      "temp": 15.9
+      "temp": 15.8
     },
     {
       "id": "marbella",
@@ -503,7 +503,7 @@
       "zone": "Costa del Sol",
       "lat": 36.51,
       "lon": -4.88,
-      "temp": 16.2
+      "temp": 16.0
     },
     {
       "id": "palma",
@@ -512,7 +512,7 @@
       "zone": "Baléares — Méditerranée",
       "lat": 39.57,
       "lon": 2.65,
-      "temp": 16.8
+      "temp": 16.6
     },
     {
       "id": "ibiza",
@@ -521,7 +521,7 @@
       "zone": "Baléares — Méditerranée",
       "lat": 38.91,
       "lon": 1.43,
-      "temp": 17.7
+      "temp": 17.6
     },
     {
       "id": "lisbonne",
@@ -530,7 +530,7 @@
       "zone": "Atlantique",
       "lat": 38.7,
       "lon": -9.14,
-      "temp": 15.0
+      "temp": 14.9
     },
     {
       "id": "la-valette",
@@ -638,7 +638,7 @@
       "zone": "Méditerranée orientale",
       "lat": 35.34,
       "lon": 25.14,
-      "temp": 18.2
+      "temp": 18.1
     },
     {
       "id": "rhodes",
@@ -656,7 +656,7 @@
       "zone": "Méditerranée orientale",
       "lat": 34.67,
       "lon": 33.04,
-      "temp": 18.3
+      "temp": 18.2
     },
     {
       "id": "antalya",
@@ -701,7 +701,7 @@
       "zone": "Méditerranée",
       "lat": 36.88,
       "lon": 10.33,
-      "temp": 17.4
+      "temp": 17.3
     },
     {
       "id": "sousse",
@@ -710,7 +710,7 @@
       "zone": "Méditerranée",
       "lat": 35.83,
       "lon": 10.64,
-      "temp": 18.3
+      "temp": 18.2
     },
     {
       "id": "djerba",
@@ -719,7 +719,7 @@
       "zone": "Méditerranée",
       "lat": 33.81,
       "lon": 10.85,
-      "temp": 16.4
+      "temp": 16.1
     },
     {
       "id": "alger",
