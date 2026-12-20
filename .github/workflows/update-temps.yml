@@ -2,10 +2,8 @@ name: Update sea temperatures
 
 on:
   schedule:
-    - cron: "0 10,16 * * *"
-      timezone: "Europe/Brussels"
+    - cron: "0 9,15 * * *"
   workflow_dispatch:
-  
 
 permissions:
   contents: write
@@ -54,12 +52,12 @@ jobs:
               time.sleep(0.5)
 
           tz = datetime.timezone(datetime.timedelta(hours=1))
-try:
-    from zoneinfo import ZoneInfo
-    tz = ZoneInfo("Europe/Brussels")
-except Exception:
-    pass
-data["updated_at"] = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M")
+          try:
+              from zoneinfo import ZoneInfo
+              tz = ZoneInfo("Europe/Brussels")
+          except Exception:
+              pass
+          data["updated_at"] = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M")
 
           with open("data.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False, indent=2)
