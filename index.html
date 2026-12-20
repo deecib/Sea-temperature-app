@@ -125,14 +125,23 @@
       return "t-hot";
     }
 
-    function checkDataAge(updatedAtStr) {
-      const badge = document.getElementById("stale-warning");
-      if (!badge || !updatedAtStr) return;
-      const parsed = new Date(updatedAtStr.replace(" ", "T"));
-      if (Number.isNaN(parsed.getTime())) return;
-      const hoursOld = (Date.now() - parsed.getTime()) / (1000 * 60 * 60);
-      badge.hidden = !(hoursOld > 24);
-      if (hoursOld > 24) badge.textContent = `⚠ Données anciennes (${Math.floor(hoursOld)} h)`;
+   function checkDataAge(updatedAtStr) {
+  const badge = document.getElementById("stale-warning");
+  if (!badge) return;
+  badge.hidden = true;
+
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(updatedAtStr || "").trim());
+  if (!m) return;
+
+  const parsed = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
+  if (Number.isNaN(parsed.getTime())) return;
+
+  const hoursOld = (Date.now() - parsed.getTime()) / (1000 * 60 * 60);
+  if (hoursOld > 24 && hoursOld < 8760) {
+    badge.hidden = false;
+    badge.textContent = `⚠ Données anciennes (${Math.floor(hoursOld)} h)`;
+  }
+}
     }
 
     function renderFilters() {
