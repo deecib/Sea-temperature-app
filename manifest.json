@@ -1,6 +1,6 @@
 {
   "name": "Température de l'eau",
-  "short_name": "Eau",
+  "short_name": "température des mers",
   "start_url": "./index.html",
   "display": "standalone",
   "icons": [
