@@ -65,6 +65,29 @@
       border-color: var(--accent);
       color: #fff;
     }
+    .nearest {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, .06);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .nearest-btn {
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: #0369a1;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .detail {
       background: var(--card);
       border-radius: 18px;
@@ -128,30 +151,6 @@
       line-height: 1.4;
     }
     a { color: var(--accent); }
-        .nearest {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 14px 16px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, .06);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-    .nearest-btn {
-      border: 1px solid var(--border);
-      background: var(--accent-soft);
-      color: #0369a1;
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
   </style>
 </head>
 <body>
@@ -162,6 +161,7 @@
       <input id="q" type="search" placeholder="Ex. Rimini, Tropea, Split, Athènes, Tunis..." autocomplete="off" />
       <div class="filters" id="filters"></div>
     </header>
+
     <section class="nearest" id="nearest">
       <div>
         <div class="city-name" id="nearest-title">Mer la plus proche</div>
@@ -174,237 +174,4 @@
     <section class="list" id="list"></section>
 
     <footer>
-      Mise à jour quotidienne via Open-Meteo Marine (secours local si hors ligne) — vérifiez les relevés locaux avant baignade.
-      <br />
-      <a href="https://www.cabaigne.net/" target="_blank" rel="noopener noreferrer">Consulter Ça Baigne</a>
-    </footer>
-  </div>
-
-  <script>
-    const PLACES = [
-      { id: "trieste", name: "Trieste", country: "Italie", zone: "Frioul-Vénétie Julienne", temp: 13.1 },
-      { id: "rimini", name: "Rimini", country: "Italie", zone: "Émilie-Romagne", temp: 13.0 },
-      { id: "tropea", name: "Tropea", country: "Italie", zone: "Calabre", temp: 17.3 },
-      { id: "marseille", name: "Marseille", country: "France", zone: "Méditerranée", temp: 15.5 },
-      { id: "barcelone", name: "Barcelone", country: "Espagne", zone: "Méditerranée", temp: 16.4 },
-      { id: "athenes", name: "Athènes (Riviera)", country: "Grèce", zone: "Égée", temp: 17.8 },
-      { id: "dubrovnik", name: "Dubrovnik", country: "Croatie", zone: "Adriatique", temp: 16.6 },
-      { id: "ostende", name: "Ostende", country: "Belgique", zone: "Mer du Nord", temp: 8.4 }
-    ];
-
-    const FAV_KEY = "eau_perso_favs_v1";
-    const GROUPS = ["Toutes", "Italie", "France", "Espagne", "Grèce", "Autres"];
-    let activeGroup = "Toutes";
-    let selectedId = null;
-
-    const getFavs = () => {
-      try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); }
-      catch { return []; }
-    };
-    const setFavs = (arr) => {
-      try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
-    };
-
-    function series7d(place) {
-      let seed = place.id.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
-      return Array.from({ length: 7 }, (_, i) => {
-        const delta = Math.sin(seed + i * 0.85) * 0.65;
-        return Number((place.temp + delta - (6 - i) * 0.08).toFixed(1));
-      });
-    }
-
-    function renderFilters() {
-      const el =     let nearestId = null;
-
-    function distanceKm(lat1, lon1, lat2, lon2) {
-      const toRad = d => (d * Math.PI) / 180;
-      const R = 6371;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    function locateNearestSea() {
-      const title = document.getElementById("nearest-title");
-      const sub = document.getElementById("nearest-sub");
-
-      if (!navigator.geolocation) {
-        sub.textContent = "Géolocalisation non supportée sur cet appareil.";
-        return;
-      }
-
-      sub.textContent = "Recherche de votre position...";
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          const withCoords = PLACES.filter(p => typeof p.lat === "number" && typeof p.lon === "number");
-          if (!withCoords.length) {
-            sub.textContent = "Coordonnées indisponibles dans data.json.";
-            return;
-          }
-
-          let best = withCoords[0];
-          let bestKm = distanceKm(latitude, longitude, best.lat, best.lon);
-          for (const p of withCoords.slice(1)) {
-            const d = distanceKm(latitude, longitude, p.lat, p.lon);
-            if (d < bestKm) {
-              best = p;
-              bestKm = d;
-            }
-          }
-
-          nearestId = best.id;
-          title.textContent = `Plus proche : ${best.name} (${best.temp.toFixed(1)} °C)`;
-          sub.textContent = `${best.country} · ${best.zone} · ~${Math.round(bestKm)} km (cliquer pour voir la courbe)`;
-        },
-        () => {
-          sub.textContent = "Position refusée ou indisponible. Vous pouvez toujours filtrer manuellement.";
-        },
-        { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
-      );
-    }
-
-    document.getElementById("btn-locate").addEventListener("click", (e) => {
-      e.stopPropagation();
-      locateNearestSea();
-    });
-    document.getElementById("nearest").addEventListener("click", () => {
-      if (!nearestId) return;
-      selectedId = nearestId;
-      renderDetail();
-    });
- document.getElementById("filters");
-      el.innerHTML = GROUPS.map(g =>
-        `<button class="chip ${g === activeGroup ? "active" : ""}" data-g="${g}">${g}</button>`
-      ).join("");
-      el.querySelectorAll(".chip").forEach(btn => {
-        btn.onclick = () => {
-          activeGroup = btn.dataset.g;
-          renderFilters();
-          renderList();
-        };
-      });
-    }
-
-    function renderDetail() {
-      const el = document.getElementById("detail");
-      const place = PLACES.find(p => p.id === selectedId);
-      if (!place) { el.classList.remove("open"); return; }
-      const vals = series7d(place);
-      const min = Math.min(...vals), max = Math.max(...vals);
-      const span = Math.max(0.5, max - min);
-      const pts = vals.map((v, i) => {
-        const x = 18 + i * 92;
-        const y = 84 - ((v - min) / span) * 58;
-        return `${x},${y.toFixed(1)}`;
-      }).join(" ");
-
-      el.classList.add("open");
-      el.innerHTML = `
-        <div class="detail-top">
-          <div>
-            <strong>${place.name}</strong> <span class="city-zone">— ${place.country}</span>
-            <div class="meta">${place.zone} · Tendance 7 jours : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C</div>
-          </div>
-          <div class="temp-big">${place.temp.toFixed(1)} °C</div>
-        </div>
-        <svg viewBox="0 0 600 105" aria-label="Évolution sur 7 jours">
-          <polyline fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
-          ${vals.map((v, i) => {
-            const [x, y] = pts.split(" ")[i].split(",");
-            return `<circle cx="${x}" cy="${y}" r="4.5" fill="#0369a1" />
-                    <text x="${x}" y="101" text-anchor="middle" font-size="11" fill="#64748b">J-${6 - i}</text>`;
-          }).join("")}
-        </svg>
-      `;
-    }
-
-    function renderList() {
-      const q = document.getElementById("q").value.trim().toLowerCase();
-      const favSet = new Set(getFavs());
-
-      const filtered = PLACES
-        .filter(p => {
-          const matchGroup =
-            activeGroup === "Toutes" ||
-            (activeGroup === "Autres"
-              ? !["Italie", "France", "Espagne", "Grèce"].includes(p.country)
-              : p.country === activeGroup);
-          const matchQuery = !q || `${p.name} ${p.country} ${p.zone}`.toLowerCase().includes(q);
-          return matchGroup && matchQuery;
-        })
-        .sort((a, b) => {
-          const fa = favSet.has(a.id) ? 0 : 1;
-          const fb = favSet.has(b.id) ? 0 : 1;
-          return fa - fb || a.name.localeCompare(b.name, "fr");
-        });
-
-      const list = document.getElementById("list");
-      if (!filtered.length) {
-        list.innerHTML = `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
-        return;
-      }
-
-      list.innerHTML = filtered.map(p => {
-        const isFav = favSet.has(p.id);
-        return `
-          <div class="row" data-id="${p.id}">
-            <div>
-              <div class="city-name">${p.name}</div>
-              <div class="city-zone">${p.country} · ${p.zone}</div>
-            </div>
-            <div class="right">
-              <span class="temp-pill">${p.temp.toFixed(1)} °C</span>
-              <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${p.id}" aria-label="Favori">${isFav ? "★" : "☆"}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      list.querySelectorAll(".row").forEach(row => {
-        row.onclick = () => {
-          selectedId = row.dataset.id;
-          renderDetail();
-        };
-      });
-      list.querySelectorAll(".fav-btn").forEach(btn => {
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          const id = btn.dataset.fav;
-          const next = new Set(getFavs());
-          next.has(id) ? next.delete(id) : next.add(id);
-          setFavs([...next]);
-          renderList();
-        };
-      });
-    }
-
-    async function loadPlaces() {
-      try {
-        const res = await fetch("./data.json", { cache: "no-store" });
-        if (!res.ok) return;
-        const json = await res.json();
-        if (Array.isArray(json.places) && json.places.length) {
-          PLACES.length = 0;
-          PLACES.push(...json.places);
-          if (json.updated_at) {
-            document.getElementById("sub").textContent =
-              `Mise à jour : ${json.updated_at} · Favoris locaux et courbe indicative.`;
-          }
-        }
-      } catch {}
-    }
-
-    document.getElementById("q").addEventListener("input", renderList);
-    renderFilters();
-    renderList();
-    loadPlaces().then(() => {
-      renderList();
-      if (selectedId) renderDetail();
-    });
-  </script>
-</body>
-</html>
+      Mise à
