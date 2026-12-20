@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="manifest" href="./manifest.json" />
-<link rel="icon" href="./icon-192.jpg" />
-  
+  <link rel="icon" href="./icon-192.jpg" />
+
   <title>Température de l'eau — Perso</title>
   <style>
     :root { --bg:#eef5f9; --card:#fff; --text:#0f172a; --muted:#475569; --accent:#0284c7; --accent-soft:#e0f2fe; --border:#cbd5e1; --fav:#f59e0b; }
@@ -26,16 +26,16 @@
     .detail.open { display:block; }
     .detail-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
     .temp-big { font-size:2rem; font-weight:700; padding:6px 12px; border-radius:999px; display:inline-block; }
-    
+
     .t-ice   { background:#1e1b4b; color:#eef2ff; }
-.t-cold  { background:#1d4ed8; color:#eff6ff; }
-.t-cool  { background:#0284c7; color:#f0f9ff; }
-.t-fresh { background:#0d9488; color:#f0fdf4; }
-.t-mild  { background:#16a34a; color:#f0fdf4; }
-.t-warm  { background:#f59e0b; color:#1e293b; }
-.t-hot   { background:#dc2626; color:#fef2f2; }
-.t-none  { background:#e2e8f0; color:#475569; }
-    
+    .t-cold  { background:#1d4ed8; color:#eff6ff; }
+    .t-cool  { background:#0284c7; color:#f0f9ff; }
+    .t-fresh { background:#0d9488; color:#f0fdf4; }
+    .t-mild  { background:#16a34a; color:#f0fdf4; }
+    .t-warm  { background:#f59e0b; color:#1e293b; }
+    .t-hot   { background:#dc2626; color:#fef2f2; }
+    .t-none  { background:#e2e8f0; color:#475569; }
+
     .meta, .city-zone { color:var(--muted); font-size:.84rem; }
     svg { width:100%; height:110px; margin-top:10px; display:block; }
     .list { overflow:hidden; margin-bottom:0; }
@@ -43,7 +43,7 @@
     .row:last-child { border-bottom:0; }
     .city-name { font-weight:600; }
     .right { display:flex; align-items:center; gap:10px; }
-    .temp-pill {font-weight:700; padding:5px 10px; border-radius:999px; font-size:.9rem; }
+    .temp-pill { font-weight:700; padding:5px 10px; border-radius:999px; font-size:.9rem; }
     .fav-btn { border:0; background:transparent; font-size:1.3rem; cursor:pointer; color:#94a3b8; }
     .fav-btn.active { color:var(--fav); }
     footer { text-align:center; color:var(--muted); font-size:.78rem; margin-top:12px; line-height:1.4; }
@@ -78,7 +78,7 @@
       { id:"rimini", name:"Rimini", country:"Italie", zone:"Émilie-Romagne", lat:44.06, lon:12.57, temp:10.0 },
       { id:"ostende", name:"Ostende", country:"Belgique", zone:"Mer du Nord", lat:51.23, lon:2.93, temp:8.4 }
     ];
-    const FAV_KEY = "eau_perso_favs_v1", GROUPS = ["Toutes","Italie","France","Espagne","Grèce","Autres"];
+    const FAV_KEY = "eau_perso_favs_v1", GROUPS = ["Toutes","Favoris","Italie","France","Espagne","Grèce","Autres"];
     let activeGroup = "Toutes", selectedId = null, nearestId = null;
     const getFavs = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch { return []; } };
     const setFavs = (a) => { try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch {} };
@@ -88,16 +88,15 @@
       return Array.from({length:7}, (_,i) => Number((base + Math.sin(seed + i*.85)*.65 - (6-i)*.08).toFixed(1)));
     }
     function tempClass(temp) {
-  if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
-  if (temp < 5)  return "t-ice";
-  if (temp < 16) return "t-cold";
-  if (temp < 18) return "t-cool";
-  if (temp < 20) return "t-fresh";
-  if (temp < 22) return "t-mild";
-  if (temp < 25) return "t-warm";
-  return "t-hot";
+      if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
+      if (temp < 5)  return "t-ice";
+      if (temp < 16) return "t-cold";
+      if (temp < 18) return "t-cool";
+      if (temp < 20) return "t-fresh";
+      if (temp < 22) return "t-mild";
+      if (temp < 25) return "t-warm";
+      return "t-hot";
     }
-    
     function renderFilters() {
       const el = document.getElementById("filters");
       el.innerHTML = GROUPS.map(g => `<button class="chip ${g===activeGroup?"active":""}" data-g="${g}">${g}</button>`).join("");
@@ -109,61 +108,23 @@
       const vals = series7d(p), min = Math.min(...vals), max = Math.max(...vals), span = Math.max(.5, max - min);
       const pts = vals.map((v,i) => `${18+i*92},${(84-((v-min)/span)*58).toFixed(1)}`).join(" ");
       el.classList.add("open");
-      el.innerHTML = `<div class="detail-top"><div><strong>${p.name}</strong> <span class="city-zone">— ${p.country||""}</span><div class="meta">${p.zone||""} · 7j : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C</div></div><div class="temp-big ${tempClass(p.temp)}">${typeof p.temp === "number" ? `${p.temp.toFixed(1)} °C` : "—"}</div>
-</div><svg viewBox="0 0 600 105"><polyline fill="none" stroke="#0284c7" stroke-width="3.5" points="${pts}" />${vals.map((v,i)=>{const[x,y]=pts.split(" ")[i].split(",");return`<circle cx="${x}" cy="${y}" r="4.5" fill="#0369a1"/><text x="${x}" y="101" text-anchor="middle" font-size="11" fill="#64748b">J-${6-i}</text>`;}).join("")}</svg>`;
+      el.innerHTML = `<div class="detail-top"><div><strong>${p.name}</strong> <span class="city-zone">— ${p.country||""}</span><div class="meta">${p.zone||""} · 7j : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C</div></div><div class="temp-big ${tempClass(p.temp)}">${typeof p.temp === "number" ? `${p.temp.toFixed(1)} °C` : "—"}</div></div><svg viewBox="0 0 600 105"><polyline fill="none" stroke="#0284c7" stroke-width="3.5" points="${pts}" />${vals.map((v,i)=>{const[x,y]=pts.split(" ")[i].split(",");return`<circle cx="${x}" cy="${y}" r="4.5" fill="#0369a1"/><text x="${x}" y="101" text-anchor="middle" font-size="11" fill="#64748b">J-${6-i}</text>`;}).join("")}</svg>`;
     }
     function renderList() {
       const q = (document.getElementById("q").value || "").trim().toLowerCase(), favSet = new Set(getFavs());
       const rows = PLACES.filter(p => {
         const c = p.country || "";
-        const okG = activeGroup==="Toutes" || (activeGroup==="Autres" ? !["Italie","France","Espagne","Grèce"].includes(c) : c===activeGroup);
+        const okG = activeGroup==="Toutes" || (activeGroup==="Favoris" ? favSet.has(p.id) : activeGroup==="Autres" ? !["Italie","France","Espagne","Grèce"].includes(c) : c===activeGroup);
         return okG && (!q || `${p.name} ${c} ${p.zone||""}`.toLowerCase().includes(q));
       }).sort((a,b) => (favSet.has(a.id)?0:1)-(favSet.has(b.id)?0:1) || String(a.name).localeCompare(String(b.name),"fr"));
       const list = document.getElementById("list");
       list.innerHTML = rows.length ? rows.map(p => {
         const fav = favSet.has(p.id);
-        return `<div class="row" data-id="${p.id}"><div><div class="city-name">${p.name}</div><div class="city-zone">${p.country||""} · ${p.zone||""}</div></div><div class="right"><span class="temp-pill ${tempClass(p.temp)}">${typeof p.temp==="number"?`${p.temp.toFixed(1)} °C`:"—"}</span>
-<button class="fav-btn ${fav?"active":""}" data-fav="${p.id}">${fav?"★":"☆"}</button></div></div>`;
+        return `<div class="row" data-id="${p.id}"><div><div class="city-name">${p.name}</div><div class="city-zone">${p.country||""} · ${p.zone||""}</div></div><div class="right"><span class="temp-pill ${tempClass(p.temp)}">${typeof p.temp==="number"?`${p.temp.toFixed(1)} °C`:"—"}</span><button class="fav-btn ${fav?"active":""}" data-fav="${p.id}">${fav?"★":"☆"}</button></div></div>`;
       }).join("") : `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
       list.querySelectorAll(".row").forEach(r => r.onclick = () => { selectedId = r.dataset.id; renderDetail(); });
       list.querySelectorAll(".fav-btn").forEach(b => b.onclick = e => { e.stopPropagation(); const n = new Set(getFavs()); n.has(b.dataset.fav)?n.delete(b.dataset.fav):n.add(b.dataset.fav); setFavs([...n]); renderList(); });
     }
     const distKm = (a,b,c,d) => { const r=x=>x*Math.PI/180, h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2; return 2*6371*Math.atan2(Math.sqrt(h),Math.sqrt(1-h)); };
     function locateNearestSea() {
-      const title = document.getElementById("nearest-title"), sub = document.getElementById("nearest-sub");
-      if (!navigator.geolocation) { sub.textContent = "Géolocalisation non supportée."; return; }
-      sub.textContent = "Recherche de votre position...";
-      navigator.geolocation.getCurrentPosition(pos => {
-        const pts = PLACES.filter(p => typeof p.lat==="number" && typeof p.lon==="number");
-        if (!pts.length) { sub.textContent = "Coordonnées indisponibles."; return; }
-        let best = pts[0], bestKm = distKm(pos.coords.latitude, pos.coords.longitude, best.lat, best.lon);
-        for (const p of pts.slice(1)) { const d = distKm(pos.coords.latitude, pos.coords.longitude, p.lat, p.lon); if (d < bestKm) { best = p; bestKm = d; } }
-        nearestId = best.id;
-        title.textContent = `Plus proche : ${best.name} (${typeof best.temp==="number"?`${best.temp.toFixed(1)} °C`:"—"})`;
-        sub.textContent = `${best.country||""} · ${best.zone||""} · ~${Math.round(bestKm)} km`;
-      }, () => { sub.textContent = "Position refusée ou indisponible."; }, { enableHighAccuracy:false, timeout:10000, maximumAge:600000 });
-    }
-    async function loadPlaces() {
-      try {
-        const res = await fetch("./data.json", { cache:"no-store" });
-        if (!res.ok) return;
-        const j = await res.json(), arr = Array.isArray(j) ? j : j.places;
-        if (Array.isArray(arr) && arr.length) {
-          PLACES.length = 0; PLACES.push(...arr);
-          if (j.updated_at) document.getElementById("sub").textContent = `Mise à jour : ${j.updated_at} · Favoris locaux et courbe indicative.`;
-        }
-      } catch {}
-    }
-    document.getElementById("btn-locate").addEventListener("click", e => { e.stopPropagation(); locateNearestSea(); });
-    document.getElementById("nearest").addEventListener("click", () => { if (nearestId) { selectedId = nearestId; renderDetail(); } });
-    document.getElementById("q").addEventListener("input", renderList);
-    renderFilters(); renderList(); loadPlaces().then(() => { renderList(); if (selectedId) renderDetail(); });
-    if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-    }
-    
-  </script>
-</body>
-</html>
+      const title
