@@ -26,6 +26,15 @@
     .detail.open { display:block; }
     .detail-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
     .temp-big { font-size:2rem; font-weight:700; color:var(--accent); }
+    .t-ice   { background:#1e1b4b; color:#eef2ff; }
+.t-cold  { background:#1d4ed8; color:#eff6ff; }
+.t-cool  { background:#0284c7; color:#f0f9ff; }
+.t-fresh { background:#0d9488; color:#f0fdf4; }
+.t-mild  { background:#16a34a; color:#f0fdf4; }
+.t-warm  { background:#f59e0b; color:#1e293b; }
+.t-hot   { background:#dc2626; color:#fef2f2; }
+.t-none  { background:#e2e8f0; color:#475569; }
+    
     .meta, .city-zone { color:var(--muted); font-size:.84rem; }
     svg { width:100%; height:110px; margin-top:10px; display:block; }
     .list { overflow:hidden; margin-bottom:0; }
@@ -77,6 +86,17 @@
       const base = Number(p.temp ?? 15);
       return Array.from({length:7}, (_,i) => Number((base + Math.sin(seed + i*.85)*.65 - (6-i)*.08).toFixed(1)));
     }
+    function tempClass(temp) {
+  if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
+  if (temp < 5)  return "t-ice";
+  if (temp < 16) return "t-cold";
+  if (temp < 18) return "t-cool";
+  if (temp < 20) return "t-fresh";
+  if (temp < 22) return "t-mild";
+  if (temp < 25) return "t-warm";
+  return "t-hot";
+    }
+    
     function renderFilters() {
       const el = document.getElementById("filters");
       el.innerHTML = GROUPS.map(g => `<button class="chip ${g===activeGroup?"active":""}" data-g="${g}">${g}</button>`).join("");
@@ -88,7 +108,8 @@
       const vals = series7d(p), min = Math.min(...vals), max = Math.max(...vals), span = Math.max(.5, max - min);
       const pts = vals.map((v,i) => `${18+i*92},${(84-((v-min)/span)*58).toFixed(1)}`).join(" ");
       el.classList.add("open");
-      el.innerHTML = `<div class="detail-top"><div><strong>${p.name}</strong> <span class="city-zone">— ${p.country||""}</span><div class="meta">${p.zone||""} · 7j : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C</div></div><div class="temp-big">${Number(p.temp).toFixed(1)} °C</div></div><svg viewBox="0 0 600 105"><polyline fill="none" stroke="#0284c7" stroke-width="3.5" points="${pts}" />${vals.map((v,i)=>{const[x,y]=pts.split(" ")[i].split(",");return`<circle cx="${x}" cy="${y}" r="4.5" fill="#0369a1"/><text x="${x}" y="101" text-anchor="middle" font-size="11" fill="#64748b">J-${6-i}</text>`;}).join("")}</svg>`;
+      el.innerHTML = `<div class="detail-top"><div><strong>${p.name}</strong> <span class="city-zone">— ${p.country||""}</span><div class="meta">${p.zone||""} · 7j : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C</div></div><div class="temp-big ${tempClass(p.temp)}">${typeof p.temp === "number" ? `${p.temp.toFixed(1)} °C` : "—"}</div>
+</div><svg viewBox="0 0 600 105"><polyline fill="none" stroke="#0284c7" stroke-width="3.5" points="${pts}" />${vals.map((v,i)=>{const[x,y]=pts.split(" ")[i].split(",");return`<circle cx="${x}" cy="${y}" r="4.5" fill="#0369a1"/><text x="${x}" y="101" text-anchor="middle" font-size="11" fill="#64748b">J-${6-i}</text>`;}).join("")}</svg>`;
     }
     function renderList() {
       const q = (document.getElementById("q").value || "").trim().toLowerCase(), favSet = new Set(getFavs());
@@ -100,7 +121,8 @@
       const list = document.getElementById("list");
       list.innerHTML = rows.length ? rows.map(p => {
         const fav = favSet.has(p.id);
-        return `<div class="row" data-id="${p.id}"><div><div class="city-name">${p.name}</div><div class="city-zone">${p.country||""} · ${p.zone||""}</div></div><div class="right"><span class="temp-pill">${typeof p.temp==="number"?`${p.temp.toFixed(1)} °C`:"—"}</span><button class="fav-btn ${fav?"active":""}" data-fav="${p.id}">${fav?"★":"☆"}</button></div></div>`;
+        return `<div class="row" data-id="${p.id}"><div><div class="city-name">${p.name}</div><div class="city-zone">${p.country||""} · ${p.zone||""}</div></div><div class="right"><span class="temp-pill ${tempClass(p.temp)}">${typeof p.temp==="number"?`${p.temp.toFixed(1)} °C`:"—"}</span>
+<button class="fav-btn ${fav?"active":""}" data-fav="${p.id}">${fav?"★":"☆"}</button></div></div>`;
       }).join("") : `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
       list.querySelectorAll(".row").forEach(r => r.onclick = () => { selectedId = r.dataset.id; renderDetail(); });
       list.querySelectorAll(".fav-btn").forEach(b => b.onclick = e => { e.stopPropagation(); const n = new Set(getFavs()); n.has(b.dataset.fav)?n.delete(b.dataset.fav):n.add(b.dataset.fav); setFavs([...n]); renderList(); });
