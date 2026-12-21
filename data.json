@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 10:55",
+  "updated_at": "2026-12-21 16:47",
   "places": [
     {
       "id": "trieste",
@@ -8,7 +8,7 @@
       "zone": "Frioul-Vénétie Julienne",
       "lat": 45.65,
       "lon": 13.77,
-      "temp": 10.9
+      "temp": 10.8
     },
     {
       "id": "venise",
@@ -17,7 +17,7 @@
       "zone": "Vénétie — Adriatique",
       "lat": 45.41,
       "lon": 12.36,
-      "temp": 10.1
+      "temp": 10.2
     },
     {
       "id": "jesolo",
@@ -26,7 +26,7 @@
       "zone": "Vénétie — Adriatique",
       "lat": 45.53,
       "lon": 12.64,
-      "temp": 9.9
+      "temp": 10.0
     },
     {
       "id": "ravenne",
@@ -44,7 +44,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.06,
       "lon": 12.57,
-      "temp": 10.5
+      "temp": 10.7
     },
     {
       "id": "riccione",
@@ -53,7 +53,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.0,
       "lon": 12.65,
-      "temp": 10.6
+      "temp": 10.8
     },
     {
       "id": "ancone",
@@ -62,7 +62,7 @@
       "zone": "Marches",
       "lat": 43.62,
       "lon": 13.52,
-      "temp": 13.2
+      "temp": 13.3
     },
     {
       "id": "pescara",
@@ -98,7 +98,7 @@
       "zone": "Salento",
       "lat": 40.15,
       "lon": 18.49,
-      "temp": 15.6
+      "temp": 15.5
     },
     {
       "id": "gallipoli",
@@ -125,7 +125,7 @@
       "zone": "Calabre",
       "lat": 38.11,
       "lon": 15.65,
-      "temp": 18.1
+      "temp": 18.0
     },
     {
       "id": "amalfi",
@@ -134,7 +134,7 @@
       "zone": "Campanie",
       "lat": 40.63,
       "lon": 14.6,
-      "temp": 17.3
+      "temp": 17.2
     },
     {
       "id": "sorrente",
@@ -170,7 +170,7 @@
       "zone": "Latium",
       "lat": 41.26,
       "lon": 13.43,
-      "temp": 17.1
+      "temp": 17.0
     },
     {
       "id": "ostie",
@@ -179,7 +179,7 @@
       "zone": "Latium",
       "lat": 41.73,
       "lon": 12.28,
-      "temp": 16.7
+      "temp": 16.6
     },
     {
       "id": "viareggio",
@@ -188,7 +188,7 @@
       "zone": "Toscane",
       "lat": 43.87,
       "lon": 10.25,
-      "temp": 15.6
+      "temp": 15.7
     },
     {
       "id": "ile-d-elbe",
@@ -233,7 +233,7 @@
       "zone": "Ligurie",
       "lat": 43.82,
       "lon": 7.78,
-      "temp": 16.5
+      "temp": 16.4
     },
     {
       "id": "palerme",
@@ -242,7 +242,7 @@
       "zone": "Sicile",
       "lat": 38.12,
       "lon": 13.36,
-      "temp": 17.3
+      "temp": 17.2
     },
     {
       "id": "cefalu",
@@ -278,7 +278,7 @@
       "zone": "Sardaigne",
       "lat": 39.22,
       "lon": 9.12,
-      "temp": 16.4
+      "temp": 16.3
     },
     {
       "id": "alghero",
@@ -287,7 +287,7 @@
       "zone": "Sardaigne",
       "lat": 40.56,
       "lon": 8.32,
-      "temp": 16.2
+      "temp": 16.1
     },
     {
       "id": "olbia",
@@ -314,7 +314,7 @@
       "zone": "Mer du Nord",
       "lat": 51.35,
       "lon": 3.29,
-      "temp": 7.9
+      "temp": 8.0
     },
     {
       "id": "la-panne",
@@ -350,7 +350,7 @@
       "zone": "Bretagne",
       "lat": 48.65,
       "lon": -2.03,
-      "temp": 11.0
+      "temp": 11.1
     },
     {
       "id": "biarritz",
@@ -359,7 +359,7 @@
       "zone": "Atlantique",
       "lat": 43.48,
       "lon": -1.56,
-      "temp": 13.5
+      "temp": 13.6
     },
     {
       "id": "collioure",
@@ -395,7 +395,7 @@
       "zone": "Méditerranée",
       "lat": 43.21,
       "lon": 5.54,
-      "temp": 15.5
+      "temp": 15.4
     },
     {
       "id": "toulon",
@@ -431,7 +431,7 @@
       "zone": "Côte d'Azur",
       "lat": 43.7,
       "lon": 7.27,
-      "temp": 16.3
+      "temp": 16.4
     },
     {
       "id": "ajaccio",
@@ -449,7 +449,7 @@
       "zone": "Corse — Méditerranée",
       "lat": 41.39,
       "lon": 9.16,
-      "temp": 16.9
+      "temp": 16.8
     },
     {
       "id": "barcelone",
@@ -467,7 +467,7 @@
       "zone": "Méditerranée",
       "lat": 41.11,
       "lon": 1.25,
-      "temp": 16.3
+      "temp": 16.2
     },
     {
       "id": "valence",
@@ -485,7 +485,7 @@
       "zone": "Méditerranée",
       "lat": 38.34,
       "lon": -0.48,
-      "temp": 15.9
+      "temp": 15.8
     },
     {
       "id": "malaga",
@@ -494,7 +494,7 @@
       "zone": "Costa del Sol",
       "lat": 36.71,
       "lon": -4.42,
-      "temp": 15.6
+      "temp": 15.5
     },
     {
       "id": "marbella",
@@ -503,7 +503,7 @@
       "zone": "Costa del Sol",
       "lat": 36.51,
       "lon": -4.88,
-      "temp": 15.4
+      "temp": 15.3
     },
     {
       "id": "palma",
@@ -530,7 +530,7 @@
       "zone": "Atlantique",
       "lat": 38.7,
       "lon": -9.14,
-      "temp": 14.8
+      "temp": 14.9
     },
     {
       "id": "la-valette",
@@ -557,7 +557,7 @@
       "zone": "Adriatique",
       "lat": 43.51,
       "lon": 16.44,
-      "temp": 15.8
+      "temp": 15.6
     },
     {
       "id": "hvar",
@@ -566,7 +566,7 @@
       "zone": "Adriatique",
       "lat": 43.17,
       "lon": 16.44,
-      "temp": 16.2
+      "temp": 16.1
     },
     {
       "id": "dubrovnik",
@@ -575,7 +575,7 @@
       "zone": "Adriatique",
       "lat": 42.65,
       "lon": 18.09,
-      "temp": 16.5
+      "temp": 16.6
     },
     {
       "id": "kotor",
@@ -593,7 +593,7 @@
       "zone": "Ionienne",
       "lat": 39.87,
       "lon": 20.01,
-      "temp": 17.5
+      "temp": 17.4
     },
     {
       "id": "corfou",
@@ -611,7 +611,7 @@
       "zone": "Égée",
       "lat": 40.63,
       "lon": 22.94,
-      "temp": 10.6
+      "temp": 10.7
     },
     {
       "id": "athenes",
@@ -629,7 +629,7 @@
       "zone": "Égée",
       "lat": 36.39,
       "lon": 25.46,
-      "temp": 18.0
+      "temp": 18.1
     },
     {
       "id": "heraklion",
@@ -683,7 +683,7 @@
       "zone": "Égée",
       "lat": 38.42,
       "lon": 27.14,
-      "temp": 14.8
+      "temp": 14.9
     },
     {
       "id": "alexandrie",
@@ -701,7 +701,7 @@
       "zone": "Méditerranée",
       "lat": 36.88,
       "lon": 10.33,
-      "temp": 17.2
+      "temp": 17.3
     },
     {
       "id": "sousse",
@@ -719,7 +719,7 @@
       "zone": "Méditerranée",
       "lat": 33.81,
       "lon": 10.85,
-      "temp": 16.0
+      "temp": 16.1
     },
     {
       "id": "alger",
