@@ -39,6 +39,15 @@
     .forecast-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
     .f-chip { font-size:.78rem; padding:4px 9px; border-radius:999px; font-weight:600; }
 
+    .monthly-box { margin-top:12px; padding-top:12px; border-top:1px solid #e2e8f0; }
+    .monthly-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:.84rem; }
+    .monthly-sub { color:var(--muted); font-size:.76rem; }
+    .monthly-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px; align-items:end; height:86px; margin-top:8px; }
+    .m-col { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:3px; }
+    .m-bar { width:100%; border-radius:5px 5px 2px 2px; min-height:4px; }
+    .m-val { font-size:.65rem; color:var(--muted); font-weight:600; }
+    .m-lbl { font-size:.68rem; color:var(--muted); }
+
     .t-ice   { background:#1e1b4b; color:#eef2ff; }
     .t-cold  { background:#1d4ed8; color:#eff6ff; }
     .t-cool  { background:#0284c7; color:#f0f9ff; }
@@ -104,6 +113,7 @@
     ];
     const FAV_KEY = "eau_perso_favs_v1";
     const GROUPS = ["Toutes","Favoris","Baignade agréable","Italie","France","Espagne","Grèce","Autres"];
+    const MONTHS_FR = ["J","F","M","A","M","J","J","A","S","O","N","D"];
     let activeGroup = "Toutes", selectedId = null, nearestId = null;
     const detailCache = new Map();
     const getFavs = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch { return []; } };
@@ -127,6 +137,44 @@
       if (uv < 8) return "Élevé";
       if (uv < 11) return "Très élevé";
       return "Extrême";
+    }
+
+    function getMonthlyTemps(p) {
+      if (Array.isArray(p.monthly) && p.monthly.length === 12) {
+        return { values: p.monthly, exact: true };
+      }
+      const base = typeof p.temp === "number" && !Number.isNaN(p.temp) ? p.temp : 15;
+      const sign = (typeof p.lat === "number" && p.lat < 0) ? -1 : 1;
+      const values = MONTHS_FR.map((_, i) => {
+        const seasonal = Math.cos(((i - 7) / 12) * Math.PI * 2) * sign;
+        return Number((base + seasonal * 4.5).toFixed(1));
+      });
+      return { values, exact: false };
+    }
+
+    function renderMonthlyHtml(p) {
+      const { values, exact } = getMonthlyTemps(p);
+      const maxT = Math.max(...values, 28);
+      const cols = values.map((t, i) => {
+        const pct = Math.max(8, Math.round((t / maxT) * 100));
+        const bg = t >= 22 ? "#f59e0b" : t >= 16 ? "#0284c7" : "#1d4ed8";
+        return `
+          <div class="m-col" title="${MONTHS_FR[i]} : ${t.toFixed(1)} °C">
+            <span class="m-val">${Math.round(t)}°</span>
+            <div class="m-bar" style="height:${pct}%;background:${bg};"></div>
+            <span class="m-lbl">${MONTHS_FR[i]}</span>
+          </div>
+        `;
+      }).join("");
+      return `
+        <div class="monthly-box">
+          <div class="monthly-head">
+            <strong>Moyennes mensuelles (°C)</strong>
+            <span class="monthly-sub">${exact ? "Données JSON" : "Estimation saisonnière"}</span>
+          </div>
+          <div class="monthly-grid">${cols}</div>
+        </div>
+      `;
     }
 
     function buildCurvePoints(p, forecastDays = []) {
@@ -266,6 +314,7 @@
         <div class="tide-note ${showTideHint ? "show" : ""}">Marées : zone à fort marnage — consultez un annuaire local (SHOM / hydrographie) pour les horaires exacts.</div>
         <div class="forecast-row" id="forecast-row"></div>
         <div id="chart-wrap">${renderChartSvg(points)}</div>
+        ${renderMonthlyHtml(p)}
       `;
       document.getElementById("btn-close-detail").onclick = () => { selectedId = null; renderDetail(); };
 
@@ -286,40 +335,4 @@
       const updatedPoints = buildCurvePoints(p, extra.water_forecast || []);
       const chartWrap = document.getElementById("chart-wrap");
       if (chartWrap) chartWrap.innerHTML = renderChartSvg(updatedPoints);
-    }
-
-    function renderList() {
-      const list = document.getElementById("list");
-      if (!list) return;
-      const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
-      const favSet = new Set(getFavs());
-
-      const rows = PLACES.filter(p => {
-        const c = p.country || "";
-        const rawTemp = p.temp ?? p.water_temp ?? p.sea_temp;
-        const t = Number(String(rawTemp ?? "").replace(",", ".").replace(/[^\d.-]/g, ""));
-
-        let okG = false;
-        if (activeGroup === "Toutes") okG = true;
-        else if (activeGroup === "Favoris") okG = favSet.has(p.id);
-        else if (activeGroup === "Baignade agréable") okG = Number.isFinite(t) && t >= 22;
-        else if (activeGroup === "Autres") okG = !["Italie", "France", "Espagne", "Grèce"].includes(c);
-        else okG = c === activeGroup;
-
-        return okG && (!q || `${p.name} ${c} ${p.zone || ""}`.toLowerCase().includes(q));
-      }).sort((a, b) =>
-        (favSet.has(a.id) ? 0 : 1) - (favSet.has(b.id) ? 0 : 1) ||
-        String(a.name).localeCompare(String(b.name), "fr")
-      );
-
-      list.innerHTML = rows.length
-        ? rows.map(p => {
-            const fav = favSet.has(p.id);
-            const rawTemp = p.temp ?? p.water_temp ?? p.sea_temp;
-            const t = Number(String(rawTemp ?? "").replace(",", ".").replace(/[^\d.-]/g, ""));
-            const tempVal = Number.isFinite(t) ? t : null;
-            return `<div class="row" data-id="${p.id}"><div><div class="city-name">${p.name}</div><div class="city-zone">${p.country || ""} · ${p.zone || ""}</div></div><div class="right"><span class="temp-pill ${tempClass(tempVal)}">${tempVal !== null ? `${tempVal.toFixed(1)} °C` : "—"}</span><button class="fav-btn ${fav ? "active" : ""}" data-fav="${p.id}">${fav ? "★" : "☆"}</button></div></div>`;
-          }).join("")
-        : `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
-
-      list.querySelectorAll(".row").forEach(r => r.onclick = () => { selectedId = r.dataset
+   
