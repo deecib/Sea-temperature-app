@@ -357,3 +357,119 @@
       const list = document.getElementById("list");
       if (!list) return;
       const q = (document.getElementById("q")?.value || "
+      const chartWrap = document.getElementById("chart-wrap");
+      if (chartWrap) chartWrap.innerHTML = renderChartSvg(buildCurvePoints(p, extra.water_forecast || []));
+    }
+
+    function renderList() {
+      const list = document.getElementById("list");
+      if (!list) return;
+      const q = (document.getElementById("q")?.value || "").trim().toLowerCase();
+      const favSet = new Set(getFavs());
+
+      const rows = PLACES.filter(p => {
+        const c = p.country || "";
+        const t = parseTemp(p);
+        let okG = false;
+        if (activeGroup === "Toutes") okG = true;
+        else if (activeGroup === "Favoris") okG = favSet.has(p.id);
+        else if (activeGroup === "Baignade agréable") okG = t !== null && t >= 22;
+        else if (activeGroup === "Autres") okG = !["Italie","France","Espagne","Grèce"].includes(c);
+        else okG = c === activeGroup;
+        return okG && (!q || `${p.name} ${c} ${p.zone || ""}`.toLowerCase().includes(q));
+      }).sort((a, b) =>
+        (favSet.has(a.id) ? 0 : 1) - (favSet.has(b.id) ? 0 : 1) ||
+        String(a.name).localeCompare(String(b.name), "fr")
+      );
+
+      list.innerHTML = rows.length
+        ? rows.map(p => {
+            const fav = favSet.has(p.id);
+            const t = parseTemp(p);
+            return `
+              <div class="row" data-id="${p.id}">
+                <div><div class="city-name">${p.name}</div><div class="city-zone">${p.country || ""} · ${p.zone || ""}</div></div>
+                <div class="right">
+                  <span class="temp-pill ${tempClass(t)}">${t !== null ? `${t.toFixed(1)} °C` : "—"}</span>
+                  <button class="fav-btn ${fav ? "active" : ""}" data-fav="${p.id}" type="button">${fav ? "★" : "☆"}</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
+
+      list.querySelectorAll(".row").forEach(r => { r.onclick = () => { selectedId = r.dataset.id; renderDetail(); }; });
+      list.querySelectorAll(".fav-btn").forEach(b => {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const favs = new Set(getFavs());
+          if (favs.has(b.dataset.fav)) favs.delete(b.dataset.fav); else favs.add(b.dataset.fav);
+          setFavs([...favs]);
+          renderList();
+        };
+      });
+    }
+
+    function distKm(lat1, lon1, lat2, lon2) {
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2)**2;
+      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    document.getElementById("q").oninput = renderList;
+    document.getElementById("btn-locate").onclick = (e) => {
+      e.stopPropagation();
+      if (!navigator.geolocation) {
+        document.getElementById("nearest-sub").textContent = "Géolocalisation indisponible.";
+        return;
+      }
+      document.getElementById("nearest-sub").textContent = "Recherche en cours...";
+      navigator.geolocation.getCurrentPosition(pos => {
+        let best = null, bestDist = Infinity;
+        for (const p of PLACES) {
+          if (typeof p.lat !== "number" || typeof p.lon !== "number") continue;
+          const d = distKm(pos.coords.latitude, pos.coords.longitude, p.lat, p.lon);
+          if (d < bestDist) { bestDist = d; best = p; }
+        }
+        if (best) {
+          nearestId = best.id;
+          selectedId = best.id;
+          document.getElementById("nearest-title").textContent = `${best.name} (${Math.round(bestDist)} km)`;
+          document.getElementById("nearest-sub").textContent = `${best.country || ""} · ${best.zone || ""}`;
+          renderDetail();
+        }
+      }, () => {
+        document.getElementById("nearest-sub").textContent = "Position refusée ou indisponible.";
+      });
+    };
+    document.getElementById("nearest").onclick = () => {
+      if (nearestId) { selectedId = nearestId; renderDetail(); }
+    };
+
+    async function loadData() {
+      try {
+        const res = await fetch(`./data.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const items = Array.isArray(data) ? data : (data.places || data.cities || []);
+          if (items.length) PLACES = items;
+          if (data.updated_at) {
+            document.getElementById("sub").textContent = `Mise à jour : ${data.updated_at} · Favoris locaux et projection J+8.`;
+          }
+        }
+      } catch {}
+      renderFilters();
+      renderList();
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    renderFilters();
+    renderList();
+    loadData();
+  </script>
+</body>
+</html>
