@@ -106,4 +106,471 @@
     .btn {
       border: 1px solid var(--border);
       background: #f8fafc;
-      color
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .places-list {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .place-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .place-item:last-child { border-bottom: none; }
+    .place-item:hover { background: #f8fafc; }
+
+    .place-name { font-weight: 700; font-size: 1.02rem; }
+    .place-meta { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+
+    .place-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .temp-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .t-glacial { background: #1d4ed8; }
+    .t-cold { background: #1e40af; }
+    .t-cool { background: #0284c7; }
+    .t-mild { background: #0d9488; }
+    .t-soft { background: #16a34a; }
+    .t-warm { background: #ea580c; }
+    .t-hot { background: #dc2626; }
+
+    .fav-btn {
+      border: none;
+      background: transparent;
+      font-size: 1.35rem;
+      cursor: pointer;
+      color: #94a3b8;
+      padding: 2px 4px;
+    }
+
+    .fav-btn.active { color: #f59e0b; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .legend span {
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .empty-state {
+      padding: 24px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Modale détail + stats mensuelles */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .modal-title { margin: 0; font-size: 1.3rem; }
+    .modal-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .monthly-card {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .monthly-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .monthly-note { opacity: 0.7; font-size: 0.8rem; }
+
+    .monthly-bars {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 110px;
+    }
+
+    .monthly-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .monthly-bar {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      min-height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .monthly-val { font-size: 0.68rem; opacity: 0.8; }
+    .monthly-label { font-size: 0.7rem; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <h1>Température de l'eau</h1>
+      <p class="subtitle">Recherche rapide, favoris locaux et projection jusqu'à J+8.</p>
+      <input id="search" class="search-input" type="search" placeholder="Ex. Rimini, Tropea, Split, Athènes, Tur" />
+      <div class="chips" id="filters">
+        <button class="chip active" data-filter="all">Toutes</button>
+        <button class="chip" data-filter="favorites">Favoris</button>
+        <button class="chip" data-filter="pleasant">Baignade agréable</button>
+      </div>
+    </section>
+
+    <section class="card geo-row">
+      <div>
+        <p class="geo-title">Mer la plus proche</p>
+        <p class="geo-sub" id="geo-status">Optionnel : utilisez votre position pour trouver la côte la plus proche.</p>
+      </div>
+      <button class="btn" id="locate-btn" type="button">Me localiser</button>
+    </section>
+
+    <section class="card places-list" id="places-list"></section>
+
+    <div class="legend">
+      <span class="t-glacial">&lt; 5° glaciale</span>
+      <span class="t-cold">5–15° froide</span>
+      <span class="t-cool">16–18° fraîche</span>
+      <span class="t-mild">19–20° tempérée</span>
+      <span class="t-soft">21–22° douce</span>
+      <span class="t-warm">23–24° agréable</span>
+      <span class="t-hot">25°+ chaude</span>
+    </div>
+
+    <p class="footer-note" id="footer-note">
+      Mise à jour quotidienne via Open-Meteo Marine (secours local si hors ligne).
+    </p>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <h2 class="modal-title" id="modal-title">Ville</h2>
+          <p class="modal-sub" id="modal-sub"></p>
+        </div>
+        <button class="close-btn" id="modal-close" type="button">✕</button>
+      </div>
+
+      <div id="monthly-stats" class="monthly-card">
+        <div class="monthly-header">
+          <strong>Moyennes mensuelles (°C)</strong>
+          <span id="monthly-source" class="monthly-note">Estimation</span>
+        </div>
+        <div id="monthly-chart"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_PLACES = [
+      { id: "ostende", name: "Ostende", country: "Belgique", zone: "Mer du Nord", lat: 51.23, lon: 2.93, temp: 8.4 },
+      { id: "rimini", name: "Rimini", country: "Italie", zone: "Émilie-Romagne", lat: 44.06, lon: 12.57, temp: 10.0 },
+      { id: "trieste", name: "Trieste", country: "Italie", zone: "Frioul-Vénétie Julienne", lat: 45.65, lon: 13.77, temp: 10.7 }
+    ];
+
+    const FAVORITES_KEY = "sea_temp_favorites_v1";
+    const MONTHS_FR = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+
+    let places = [...FALLBACK_PLACES];
+    let updatedAt = null;
+    let activeFilter = "all";
+    let searchQuery = "";
+    let userCoords = null;
+    let favorites = new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]"));
+
+    function tempClass(temp) {
+      const t = Number(temp);
+      if (t < 5) return "t-glacial";
+      if (t <= 15) return "t-cold";
+      if (t <= 18) return "t-cool";
+      if (t <= 20) return "t-mild";
+      if (t <= 22) return "t-soft";
+      if (t <= 24) return "t-warm";
+      return "t-hot";
+    }
+
+    function distanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function getMonthlyTemps(place) {
+      if (Array.isArray(place.monthly) && place.monthly.length === 12) {
+        return { values: place.monthly, isExact: true };
+      }
+      const base = Number(place.temp ?? 15);
+      const sign = (place.lat ?? 0) < 0 ? -1 : 1;
+      const values = MONTHS_FR.map((_, i) => {
+        const seasonal = Math.cos(((i - 7) / 12) * Math.PI * 2) * sign;
+        return Number((base + seasonal * 4.5).toFixed(1));
+      });
+      return { values, isExact: false };
+    }
+
+    function renderMonthlyChart(place) {
+      const container = document.getElementById("monthly-chart");
+      const sourceEl = document.getElementById("monthly-source");
+      if (!container) return;
+
+      const { values, isExact } = getMonthlyTemps(place);
+      if (sourceEl) {
+        sourceEl.textContent = isExact ? "Données JSON" : "Estimation saisonnière";
+      }
+
+      const maxT = Math.max(...values, 30);
+      container.innerHTML = `
+        <div class="monthly-bars">
+          ${values.map((t, idx) => {
+            const pct = Math.max(8, Math.round((t / maxT) * 100));
+            const color = t >= 22 ? "#f59e0b" : t >= 16 ? "#0ea5e9" : "#2563eb";
+            return `
+              <div class="monthly-col" title="${MONTHS_FR[idx]} : ${t} °C">
+                <span class="monthly-val">${Math.round(t)}°</span>
+                <div class="monthly-bar" style="height:${pct}%;background:${color};"></div>
+                <span class="monthly-label">${MONTHS_FR[idx]}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function openPlaceModal(place) {
+      document.getElementById("modal-title").textContent = `${place.name} — ${Number(place.temp).toFixed(1)} °C`;
+      document.getElementById("modal-sub").textContent = `${place.country} · ${place.zone}`;
+      renderMonthlyChart(place);
+      const backdrop = document.getElementById("modal-backdrop");
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closePlaceModal() {
+      const backdrop = document.getElementById("modal-backdrop");
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function toggleFavorite(id, event) {
+      event.stopPropagation();
+      if (favorites.has(id)) {
+        favorites.delete(id);
+      } else {
+        favorites.add(id);
+      }
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
+      renderList();
+    }
+
+    function renderList() {
+      const listEl = document.getElementById("places-list");
+      const q = searchQuery.trim().toLowerCase();
+
+      let filtered = places.filter((p) => {
+        if (activeFilter === "favorites" && !favorites.has(p.id)) return false;
+        if (activeFilter === "pleasant" && Number(p.temp) < 22) return false;
+        if (!q) return true;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.country.toLowerCase().includes(q) ||
+          p.zone.toLowerCase().includes(q)
+        );
+      });
+
+      if (userCoords) {
+        filtered = [...filtered].sort(
+          (a, b) =>
+            distanceKm(userCoords.lat, userCoords.lon, a.lat, a.lon) -
+            distanceKm(userCoords.lat, userCoords.lon, b.lat, b.lon)
+        );
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">Aucune ville ne correspond à ce filtre.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((p) => {
+        const isFav = favorites.has(p.id);
+        const distText = userCoords
+          ? ` · ${Math.round(distanceKm(userCoords.lat, userCoords.lon, p.lat, p.lon))} km`
+          : "";
+        return `
+          <div class="place-item" data-id="${p.id}">
+            <div>
+              <div class="place-name">${p.name}</div>
+              <div class="place-meta">${p.country} · ${p.zone}${distText}</div>
+            </div>
+            <div class="place-right">
+              <span class="temp-badge ${tempClass(p.temp)}">${Number(p.temp).toFixed(1)} °C</span>
+              <button class="fav-btn ${isFav ? "active" : ""}" type="button" aria-label="Favori" data-fav="${p.id}">★</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".place-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          const place = places.find((item) => item.id === el.dataset.id);
+          if (place) openPlaceModal(place);
+        });
+      });
+
+      listEl.querySelectorAll(".fav-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => toggleFavorite(btn.dataset.fav, e));
+      });
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`./data.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const items = Array.isArray(json) ? json : json.places;
+        if (Array.isArray(items) && items.length) {
+          places = items;
+          updatedAt = json.updated_at || null;
+        }
+      } catch (err) {
+        console.warn("Fallback local utilisé :", err);
+      }
+
+      const footer = document.getElementById("footer-note");
+      if (updatedAt) {
+        footer.textContent = `Données : ${updatedAt} (${places.length} spots) · Clic sur une ville pour les stats mensuelles.`;
+      }
+      renderList();
+    }
+
+    document.getElementById("search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderList();
+    });
+
+    document.querySelectorAll("#filters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#filters .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        renderList();
+      });
+    });
+
+    document.getElementById("locate-btn").addEventListener("click", () => {
+      const statusEl = document.getElementById("geo-status");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "Géolocalisation non supportée sur cet appareil.";
+        return;
+      }
+      statusEl.textContent = "Recherche de votre position...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+          statusEl.textContent = "Trié par distance depuis votre position.";
+          renderList();
+        },
+        () => {
+          statusEl.textContent = "Position refusée ou indisponible.";
+        }
+      );
+    });
+
+    document.getElementById("modal-close").addEventListener("click", closePlaceModal);
+    document.getElementById("modal-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modal-backdrop") closePlaceModal();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
