@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon-192.jpg" />
-
   <title>Température de l'eau — Perso</title>
   <style>
-    :root { --bg:#eef5f9; --card:#fff; --text:#0f172a; --muted:#475569; --accent:#0284c7; --accent-soft:#e0f2fe; --border:#cbd5e1; --fav:#f59e0b; }
+    :root {
+      --bg:#eef5f9; --card:#fff; --text:#0f172a; --muted:#475569;
+      --accent:#0284c7; --accent-soft:#e0f2fe; --border:#cbd5e1; --fav:#f59e0b;
+    }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:14px; }
     .app { max-width:680px; margin:0 auto; }
@@ -82,6 +84,7 @@
       <input id="q" type="search" placeholder="Ex. Rimini, Tropea, Split, Athènes, Tunis..." autocomplete="off" />
       <div class="filters" id="filters"></div>
     </header>
+
     <section class="nearest" id="nearest">
       <div>
         <div class="city-name" id="nearest-title">Mer la plus proche</div>
@@ -89,8 +92,10 @@
       </div>
       <button class="nearest-btn" id="btn-locate" type="button">Me localiser</button>
     </section>
+
     <section class="detail" id="detail"></section>
     <section class="list" id="list"></section>
+
     <section class="legend" aria-label="Légende des températures">
       <span class="legend-item t-ice">&lt; 5° glaciale</span>
       <span class="legend-item t-cold">5–15° froide</span>
@@ -100,24 +105,37 @@
       <span class="legend-item t-warm">23–24° agréable</span>
       <span class="legend-item t-hot">25°+ chaude</span>
     </section>
+
     <footer>
       Mise à jour quotidienne via Open-Meteo Marine (secours local si hors ligne).<br />
       <a href="https://www.cabaigne.net/" target="_blank" rel="noopener noreferrer">Consulter Ça Baigne</a>
     </footer>
   </div>
+
   <script>
     let PLACES = [
-      { id:"trieste", name:"Trieste", country:"Italie", zone:"Frioul-Vénétie Julienne", lat:45.65, lon:13.77, temp:10.7 },
-      { id:"rimini", name:"Rimini", country:"Italie", zone:"Émilie-Romagne", lat:44.06, lon:12.57, temp:10.0 },
+      { id:"trieste", name:"Trieste", country:"Italie", zone:"Frioul-Vénétie Julienne", lat:45.65, lon:13.77, temp:10.8 },
+      { id:"rimini", name:"Rimini", country:"Italie", zone:"Émilie-Romagne", lat:44.06, lon:12.57, temp:10.7 },
       { id:"ostende", name:"Ostende", country:"Belgique", zone:"Mer du Nord", lat:51.23, lon:2.93, temp:8.4 }
     ];
+
     const FAV_KEY = "eau_perso_favs_v1";
     const GROUPS = ["Toutes","Favoris","Baignade agréable","Italie","France","Espagne","Grèce","Autres"];
     const MONTHS_FR = ["J","F","M","A","M","J","J","A","S","O","N","D"];
     let activeGroup = "Toutes", selectedId = null, nearestId = null;
     const detailCache = new Map();
-    const getFavs = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch { return []; } };
-    const setFavs = (a) => { try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch {} };
+
+    const getFavs = () => {
+      try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch { return []; }
+    };
+    const setFavs = (a) => {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch {}
+    };
+    const parseTemp = (p) => {
+      const raw = p?.temp ?? p?.water_temp ?? p?.sea_temp;
+      const n = Number(String(raw ?? "").replace(",", ".").replace(/[^\d.-]/g, ""));
+      return Number.isFinite(n) ? n : null;
+    };
 
     function tempClass(temp) {
       if (typeof temp !== "number" || Number.isNaN(temp)) return "t-none";
@@ -143,7 +161,7 @@
       if (Array.isArray(p.monthly) && p.monthly.length === 12) {
         return { values: p.monthly, exact: true };
       }
-      const base = typeof p.temp === "number" && !Number.isNaN(p.temp) ? p.temp : 15;
+      const base = parseTemp(p) ?? 15;
       const sign = (typeof p.lat === "number" && p.lat < 0) ? -1 : 1;
       const values = MONTHS_FR.map((_, i) => {
         const seasonal = Math.cos(((i - 7) / 12) * Math.PI * 2) * sign;
@@ -179,21 +197,16 @@
 
     function buildCurvePoints(p, forecastDays = []) {
       const seed = String(p.id || p.name).split("").reduce((a,c) => a + c.charCodeAt(0), 0);
-      const base = typeof p.temp === "number" ? p.temp : 15;
+      const base = parseTemp(p) ?? 15;
       const past = Array.from({length:6}, (_,i) => ({
         label: `J-${6-i}`,
-        temp: Number((base + Math.sin(seed + i*.85)*.65 - (6-i)*.08).toFixed(1)),
-        projected: true
+        temp: Number((base + Math.sin(seed + i*.85)*.65 - (6-i)*.08).toFixed(1))
       }));
-      const today = { label: "J0", temp: Number(base.toFixed(1)), projected: false };
+      const today = { label: "J0", temp: Number(base.toFixed(1)) };
       const future = Array.from({length:8}, (_,i) => {
         const apiVal = forecastDays[i]?.temp;
         const fallback = Number((base + Math.sin(seed + (i+7)*.45)*.7 + (i+1)*.05).toFixed(1));
-        return {
-          label: `J+${i+1}`,
-          temp: typeof apiVal === "number" ? Number(apiVal.toFixed(1)) : fallback,
-          projected: true
-        };
+        return { label: `J+${i+1}`, temp: typeof apiVal === "number" ? Number(apiVal.toFixed(1)) : fallback };
       });
       return [...past, today, ...future];
     }
@@ -208,11 +221,11 @@
 
       const left = 46, right = 586, top = 14, bottom = 114;
       const plotW = right - left, plotH = bottom - top;
-      const coords = points.map((pt, i) => {
-        const x = left + (i / Math.max(1, points.length - 1)) * plotW;
-        const y = bottom - ((pt.temp - min) / span) * plotH;
-        return { ...pt, x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
-      });
+      const coords = points.map((pt, i) => ({
+        ...pt,
+        x: Number((left + (i / Math.max(1, points.length - 1)) * plotW).toFixed(1)),
+        y: Number((bottom - ((pt.temp - min) / span) * plotH).toFixed(1))
+      }));
 
       const yTicks = [max, (max + min) / 2, min].map((val, idx) => {
         const y = top + (idx / 2) * plotH;
@@ -220,23 +233,19 @@
                 <text x="${left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${val.toFixed(1)}°</text>`;
       }).join("");
 
-      const histCoords = coords.slice(0, 7);
-      const projCoords = coords.slice(6);
-      const histLine = histCoords.map(c => `${c.x},${c.y}`).join(" ");
-      const projLine = projCoords.map(c => `${c.x},${c.y}`).join(" ");
-
+      const histLine = coords.slice(0, 7).map(c => `${c.x},${c.y}`).join(" ");
+      const projLine = coords.slice(6).map(c => `${c.x},${c.y}`).join(" ");
       const labelIndices = [0, 3, 6, 9, 12, 14];
       const dots = coords.map((c, i) => {
         const isToday = i === 6;
-        const showLabel = labelIndices.includes(i);
         return `
           <circle cx="${c.x}" cy="${c.y}" r="${isToday ? 5 : 3.2}" fill="${isToday ? "#0f172a" : "#0284c7"}" />
-          ${showLabel ? `<text x="${c.x}" y="136" text-anchor="middle" font-size="10.5" fill="${isToday ? "#0f172a" : "#64748b"}" font-weight="${isToday ? "700" : "400"}">${c.label}</text>` : ""}
+          ${labelIndices.includes(i) ? `<text x="${c.x}" y="136" text-anchor="middle" font-size="10.5" fill="${isToday ? "#0f172a" : "#64748b"}" font-weight="${isToday ? "700" : "400"}">${c.label}</text>` : ""}
         `;
       }).join("");
 
       return `
-        <svg viewBox="0 0 600 148" role="img" aria-label="Graphique de température de l'eau avec axe des températures">
+        <svg viewBox="0 0 600 148" role="img" aria-label="Graphique de température de l'eau">
           ${yTicks}
           <line x1="${left}" y1="${top}" x2="${left}" y2="${bottom}" stroke="#cbd5e1" stroke-width="1.2" />
           <polyline fill="none" stroke="#0284c7" stroke-width="3" points="${histLine}" />
@@ -250,11 +259,12 @@
       const el = document.getElementById("filters");
       if (!el) return;
       el.innerHTML = GROUPS.map(g => `<button class="chip ${g===activeGroup?"active":""}" data-g="${g}">${g}</button>`).join("");
-      el.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeGroup = b.dataset.g; renderFilters(); renderList(); });
+      el.querySelectorAll(".chip").forEach(b => {
+        b.onclick = () => { activeGroup = b.dataset.g; renderFilters(); renderList(); };
+      });
     }
 
     async function fetchExtraDetails(p) {
-      if (p.detail) return p.detail;
       if (detailCache.has(p.id)) return detailCache.get(p.id);
       if (typeof p.lat !== "number" || typeof p.lon !== "number") return null;
       try {
@@ -288,9 +298,12 @@
     }
 
     async function renderDetail() {
-      const el = document.getElementById("detail"), p = PLACES.find(x => x.id === selectedId);
+      const el = document.getElementById("detail");
+      const p = PLACES.find(x => x.id === selectedId);
       if (!el || !p) { if (el) el.classList.remove("open"); return; }
-      const d = p.detail || detailCache.get(p.id) || {};
+
+      const tempVal = parseTemp(p);
+      const d = detailCache.get(p.id) || {};
       const points = buildCurvePoints(p, d.water_forecast || []);
       const vals = points.map(x => x.temp);
       const min = Math.min(...vals), max = Math.max(...vals);
@@ -299,9 +312,12 @@
       el.classList.add("open");
       el.innerHTML = `
         <div class="detail-top">
-          <div><strong>${p.name}</strong> <span class="city-zone">— ${p.country||""}</span><div class="meta">${p.zone||""} · Plage affichée : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C (trait plein : référence, pointillés : projection)</div></div>
+          <div>
+            <strong>${p.name}</strong> <span class="city-zone">— ${p.country || ""}</span>
+            <div class="meta">${p.zone || ""} · Plage : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C</div>
+          </div>
           <div class="detail-head-right">
-            <div class="temp-big ${tempClass(p.temp)}">${typeof p.temp === "number" ? `${p.temp.toFixed(1)} °C` : "—"}</div>
+            <div class="temp-big ${tempClass(tempVal)}">${tempVal !== null ? `${tempVal.toFixed(1)} °C` : "—"}</div>
             <button type="button" class="close-detail" id="btn-close-detail" aria-label="Fermer">✕</button>
           </div>
         </div>
@@ -311,7 +327,7 @@
           <div class="d-tile"><div class="d-label">Vagues</div><div class="d-val">${d.wave_m != null ? `${Number(d.wave_m).toFixed(1)} m` : "—"}</div><div class="d-sub">${d.wave_period_s != null ? `Période ${d.wave_period_s} s` : "—"}</div></div>
           <div class="d-tile"><div class="d-label">Indice UV max</div><div class="d-val">${d.uv_max != null ? d.uv_max : "—"}</div><div class="d-sub">${d.uv_max != null ? uvLabel(d.uv_max) : "—"}</div></div>
         </div>
-        <div class="tide-note ${showTideHint ? "show" : ""}">Marées : zone à fort marnage — consultez un annuaire local (SHOM / hydrographie) pour les horaires exacts.</div>
+        <div class="tide-note ${showTideHint ? "show" : ""}">Marées : zone à fort marnage — consultez un annuaire local (SHOM / hydrographie).</div>
         <div class="forecast-row" id="forecast-row"></div>
         <div id="chart-wrap">${renderChartSvg(points)}</div>
         ${renderMonthlyHtml(p)}
@@ -320,6 +336,7 @@
 
       const extra = await fetchExtraDetails(p);
       if (selectedId !== p.id || !extra) return;
+
       const tiles = el.querySelectorAll(".d-tile");
       if (tiles[0]) { tiles[0].querySelector(".d-val").textContent = extra.air_temp != null ? `${extra.air_temp} °C` : "—"; tiles[0].querySelector(".d-sub").textContent = extra.feels_like != null ? `Ressenti ${extra.feels_like} °C` : "Indisponible"; }
       if (tiles[1]) { tiles[1].querySelector(".d-val").textContent = extra.wind_kmh != null ? `${extra.wind_kmh} km/h` : "—"; tiles[1].querySelector(".d-sub").textContent = extra.wind_dir ? `Cap ${extra.wind_dir}` : "—"; }
@@ -328,11 +345,15 @@
 
       const fRow = document.getElementById("forecast-row");
       if (fRow && Array.isArray(extra.water_forecast) && extra.water_forecast.length) {
-        const keyDays = extra.water_forecast.filter(x => x.label === "J+1" || x.label === "J+3" || x.label === "J+8");
+        const keyDays = extra.water_forecast.filter(x => ["J+1","J+3","J+8"].includes(x.label));
         fRow.innerHTML = keyDays.map(item => `<span class="f-chip ${tempClass(item.temp)}">${item.label} : ${typeof item.temp === "number" ? `${item.temp.toFixed(1)} °C` : "—"}</span>`).join("");
       }
 
-      const updatedPoints = buildCurvePoints(p, extra.water_forecast || []);
       const chartWrap = document.getElementById("chart-wrap");
-      if (chartWrap) chartWrap.innerHTML = renderChartSvg(updatedPoints);
-   
+      if (chartWrap) chartWrap.innerHTML = renderChartSvg(buildCurvePoints(p, extra.water_forecast || []));
+    }
+
+    function renderList() {
+      const list = document.getElementById("list");
+      if (!list) return;
+      const q = (document.getElementById("q")?.value || "
