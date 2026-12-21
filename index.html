@@ -441,6 +441,8 @@
       const monthly = getMonthlyProfile(p);
 
       el.classList.add("open");
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+      
       el.innerHTML = `
         <div class="detail-top">
           <div><strong>${p.name}</strong> <span class="city-zone">— ${p.country||""}</span><div class="meta">${p.zone||""} · Plage affichée : ${min.toFixed(1)} °C à ${max.toFixed(1)} °C (trait plein : référence, pointillés : projection)</div></div>
