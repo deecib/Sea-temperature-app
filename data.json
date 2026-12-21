@@ -149,4 +149,5 @@
     { "id": "stockholm", "name": "Stockholm", "country": "Suède", "zone": "Mer Baltique", "lat": 59.33, "lon": 18.07, "temp": 4.8 },
     { "id": "copenhague", "name": "Copenhague", "country": "Danemark", "zone": "Øresund", "lat": 55.68, "lon": 12.57, "temp": 5.9 },
     { "id": "helsinki", "name": "Helsinki", "country": "Finlande", "zone": "Golfe de Finlande", "lat": 60.17, "lon": 24.94, "temp": 4.0 }
-  
+  ]
+  }
