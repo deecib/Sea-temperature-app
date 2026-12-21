@@ -159,7 +159,8 @@
       const seed = String(p.id || p.name).split("").reduce((a,c) => a + c.charCodeAt(0), 0);
       const base = typeof p.temp === "number" ? p.temp : 15;
       const past = Array.from({length:6}, (_,i) => ({
-        label
+                label: `J-${6-i}`,
+        
         temp: Number((base + Math.sin(seed + i*.85)*.65 - (6-i)*.08).toFixed(1)),
         projected: true
       }));
@@ -334,6 +335,39 @@
         else if (activeGroup === "Favoris") okG = favSet.has(p.id);
         else if (activeGroup === "Baignade agréable") okG = Number
 .isFinite(t) && t >= 20;
+        else if (activeGroup === "Autres") okG = !["Italie", "France", "Espagne", "Grèce"].includes(c);
+        else okG = c === activeGroup;
+
+        return okG && (!q || `${p.name} ${c} ${p.zone || ""}`.toLowerCase().includes(q));
+      }).sort((a, b) =>
+        (favSet.has(a.id) ? 0 : 1) - (favSet.has(b.id) ? 0 : 1) ||
+        String(a.name).localeCompare(String(b.name), "fr")
+      );
+
+      const list = document.getElementById("list");
+      list.innerHTML = rows.length
+        ? rows.map(p => {
+            const fav = favSet.has(p.id);
+            const rawTemp = p.temp ?? p.water_temp ?? p.sea_temp;
+            const t = Number(String(rawTemp ?? "").replace(",", ".").replace(/[^\d.-]/g, ""));
+            const tempVal = Number.isFinite(t) ? t : null;
+            return `<div class="row" data-id="${p.id}"><div><div class="city-name">${p.name}</div><div class="city-zone">${p.country || ""} · ${p.zone || ""}</div></div><div class="right"><span class="temp-pill ${tempClass(tempVal)}">${tempVal !== null ? `${tempVal.toFixed(1)} °C` : "—"}</span><button class="fav-btn ${fav ? "active" : ""}" data-fav="${p.id}">${fav ? "★" : "☆"}</button></div></div>`;
+          }).join("")
+        : `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
+
+      list.querySelectorAll(".row").forEach(r => r.onclick = () => { selectedId = r.dataset.id; renderDetail(); });
+      list.querySelectorAll(".fav-btn").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.fav;
+          const favs = new Set(getFavs());
+          if (favs.has(id)) favs.delete(id); else favs.add(id);
+          setFavs([...favs]);
+          renderList();
+        };
+      });
+    }
+
         else if (activeGroup === "Autres") okG = !["Italie", "France", "Espagne", "Grèce"].includes(c);
         else okG = c === activeGroup;
 
