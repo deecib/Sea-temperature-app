@@ -459,7 +459,8 @@
         <div class="forecast-row" id="forecast-row"></div>
         <div id="chart-wrap">${renderChartSvg(points)}</div>
         <div class="monthly-box">
-          <div class="monthly-title">Aperçu par mois — ${p.country || "Zone"} (repère saisonnier)</div>
+        <div class="monthly-title">Aperçu par mois — ${p.name}</div>
+                    
           <div class="monthly-grid">
             ${monthly.map(m => `<div class="m-chip ${tempClass(m.temp)}"><span>${m.month}</span><span>${m.temp.toFixed(1)}°</span></div>`).join("")}
           </div>
