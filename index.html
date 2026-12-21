@@ -333,4 +333,52 @@
       });
     }
 
-    function ha
+        function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371, toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+    function locateNearest() {
+      const sub = document.getElementById("nearest-sub");
+      if (!navigator.geolocation) { sub.textContent = "Géolocalisation indisponible."; return; }
+      sub.textContent = "Recherche de votre position...";
+      navigator.geolocation.getCurrentPosition(pos => {
+        const { latitude, longitude } = pos.coords;
+        let best = null, bestDist = Infinity;
+        for (const p of PLACES) {
+          if (typeof p.lat !== "number" || typeof p.lon !== "number") continue;
+          const d = haversineKm(latitude, longitude, p.lat, p.lon);
+          if (d < bestDist) { bestDist = d; best = p; }
+        }
+        if (!best) { sub.textContent = "Aucune côte trouvée."; return; }
+        nearestId = best.id;
+        document.getElementById("nearest-title").textContent = `Mer la plus proche : ${best.name}`;
+        sub.textContent = `${best.country || ""} · ~${Math.round(bestDist)} km · ${typeof best.temp === "number" ? best.temp.toFixed(1) + " °C" : "—"}`;
+        document.getElementById("nearest").onclick = () => { selectedId = best.id; renderDetail(); };
+      }, () => { sub.textContent = "Position refusée ou indisponible."; });
+    }
+    async function loadPlaces() {
+      const sub = document.getElementById("sub");
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (Array.isArray(data.places) && data.places.length) {
+          PLACES.splice(0, PLACES.length, ...data.places);
+          if (data.updated_at) sub.textContent = `Mise à jour : ${data.updated_at} · Projection jusqu'à J+8.`;
+        }
+      } catch (err) {
+        sub.textContent = `Secours local actif (${err.message || "hors ligne"}).`;
+      }
+      renderFilters();
+      renderList();
+    }
+    document.getElementById("q").addEventListener("input", renderList);
+    document.getElementById("btn-locate").addEventListener("click", locateNearest);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    loadPlaces();
+  </script>
+</body>
+</html>
+
