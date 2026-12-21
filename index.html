@@ -321,4 +321,16 @@
         : `<div class="row"><span class="city-zone">Aucune destination trouvée.</span></div>`;
 
       list.querySelectorAll(".row").forEach(r => r.onclick = () => { selectedId = r.dataset.id; renderDetail(); });
-      list.querySelectorAll(".fav-btn"
+      list.querySelectorAll(".fav-btn").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.fav;
+          const favs = new Set(getFavs());
+          if (favs.has(id)) favs.delete(id); else favs.add(id);
+          setFavs([...favs]);
+          renderList();
+        };
+      });
+    }
+
+    function ha
