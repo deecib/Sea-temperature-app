@@ -332,7 +332,7 @@
         let okG = false;
         if (activeGroup === "Toutes") okG = true;
         else if (activeGroup === "Favoris") okG = favSet.has(p.id);
-        else if (activeGroup === "Baignade agréable") okG = Number.isFinite(t) && t >= 20;
+        else if (activeGroup === "Baignade agréable") okG = Number.isFinite(t) && t >= 22;
         else if (activeGroup === "Autres") okG = !["Italie", "France", "Espagne", "Grèce"].includes(c);
         else okG = c === activeGroup;
 
