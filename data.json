@@ -148,22 +148,4 @@
     { "id": "bergen", "name": "Bergen", "country": "Norvège", "zone": "Mer du Nord / Fjords", "lat": 60.39, "lon": 5.32, "temp": 7.5 },
     { "id": "stockholm", "name": "Stockholm", "country": "Suède", "zone": "Mer Baltique", "lat": 59.33, "lon": 18.07, "temp": 4.8 },
     { "id": "copenhague", "name": "Copenhague", "country": "Danemark", "zone": "Øresund", "lat": 55.68, "lon": 12.57, "temp": 5.9 },
-    { "id": "helsinki", "name": "Helsinki", "country": "Finlande", "zone": "Golfe de Finlande", "lat": 60.17, "lon": 24.94, "temp": 3.4 },
-    { "id": "funchal", "name": "Funchal (Madère)", "country": "Portugal", "zone": "Atlantique", "lat": 32.65, "lon": -16.91, "temp": 20.2 },
-    { "id": "tenerife", "name": "Tenerife", "country": "Espagne", "zone": "Canaries — Atlantique", "lat": 28.47, "lon": -16.25, "temp": 20.8 },
-    { "id": "miami", "name": "Miami Beach", "country": "États-Unis", "zone": "Atlantique", "lat": 25.79, "lon": -80.13, "temp": 25.4 },
-    { "id": "honolulu", "name": "Honolulu (Waikiki)", "country": "États-Unis", "zone": "Hawaï — Pacifique", "lat": 21.28, "lon": -157.83, "temp": 25.8 },
-    { "id": "cancun", "name": "Cancún", "country": "Mexique", "zone": "Caraïbes", "lat": 21.16, "lon": -86.85, "temp": 27.3 },
-    { "id": "rio", "name": "Rio de Janeiro", "country": "Brésil", "zone": "Atlantique Sud", "lat": -22.97, "lon": -43.18, "temp": 24.1 },
-    { "id": "dakar", "name": "Dakar", "country": "Sénégal", "zone": "Atlantique", "lat": 14.72, "lon": -17.47, "temp": 23.2 },
-    { "id": "zanzibar", "name": "Zanzibar", "country": "Tanzanie", "zone": "Océan Indien", "lat": -6.16, "lon": 39.19, "temp": 28.4 },
-    { "id": "maurice", "name": "Île Maurice", "country": "Maurice", "zone": "Océan Indien", "lat": -20.16, "lon": 57.5, "temp": 27.1 },
-    { "id": "reunion", "name": "Saint-Denis", "country": "La Réunion", "zone": "Océan Indien", "lat": -20.88, "lon": 55.45, "temp": 26.8 },
-    { "id": "maldives", "name": "Malé", "country": "Maldives", "zone": "Océan Indien", "lat": 4.18, "lon": 73.51, "temp": 29.0 },
-    { "id": "phuket", "name": "Phuket", "country": "Thaïlande", "zone": "Mer d'Andaman", "lat": 7.88, "lon": 98.39, "temp": 28.6 },
-    { "id": "bali", "name": "Bali (Seminyak)", "country": "Indonésie", "zone": "Océan Indien", "lat": -8.69, "lon": 115.16, "temp": 28.9 },
-    { "id": "bora-bora", "name": "Bora-Bora", "country": "Polynésie française", "zone": "Pacifique Sud", "lat": -16.5, "lon": -151.74, "temp": 28.2 },
-    { "id": "sydney", "name": "Sydney (Bondi)", "country": "Australie", "zone": "Pacifique Sud", "lat": -33.89, "lon": 151.27, "temp": 22.3 },
-    { "id": "tokyo", "name": "Kamakura / Tokyo", "country": "Japon", "zone": "Pacifique", "lat": 35.31, "lon": 139.55, "temp": 18.7 }
-  ]
-}
+    { "id": "helsinki", "name": "Helsinki", "country": "Finlande", "zone": "Golfe de F
