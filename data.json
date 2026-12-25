@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 16:46",
+  "updated_at": "2026-12-25 10:45",
   "places": [
     {
       "id": "trieste",
@@ -35,7 +35,7 @@
       "zone": "Émilie-Romagne",
       "lat": 44.42,
       "lon": 12.2,
-      "temp": 8.5
+      "temp": 8.4
     },
     {
       "id": "rimini",
@@ -62,7 +62,7 @@
       "zone": "Marches",
       "lat": 43.62,
       "lon": 13.52,
-      "temp": 13.2
+      "temp": 13.0
     },
     {
       "id": "pescara",
@@ -71,7 +71,7 @@
       "zone": "Abruzzes",
       "lat": 42.46,
       "lon": 14.21,
-      "temp": 13.5
+      "temp": 13.6
     },
     {
       "id": "vieste",
@@ -80,7 +80,7 @@
       "zone": "Pouilles — Adriatique",
       "lat": 41.88,
       "lon": 16.18,
-      "temp": 15.0
+      "temp": 14.9
     },
     {
       "id": "bari",
@@ -89,7 +89,7 @@
       "zone": "Pouilles",
       "lat": 41.12,
       "lon": 16.87,
-      "temp": 15.1
+      "temp": 15.0
     },
     {
       "id": "otrante",
@@ -98,7 +98,7 @@
       "zone": "Salento",
       "lat": 40.15,
       "lon": 18.49,
-      "temp": 15.3
+      "temp": 15.2
     },
     {
       "id": "gallipoli",
@@ -125,7 +125,7 @@
       "zone": "Calabre",
       "lat": 38.11,
       "lon": 15.65,
-      "temp": 17.8
+      "temp": 17.7
     },
     {
       "id": "amalfi",
@@ -143,7 +143,7 @@
       "zone": "Campanie",
       "lat": 40.63,
       "lon": 14.37,
-      "temp": 17.2
+      "temp": 17.1
     },
     {
       "id": "naples",
@@ -188,7 +188,7 @@
       "zone": "Toscane",
       "lat": 43.87,
       "lon": 10.25,
-      "temp": 14.9
+      "temp": 14.8
     },
     {
       "id": "ile-d-elbe",
@@ -197,7 +197,7 @@
       "zone": "Toscane",
       "lat": 42.78,
       "lon": 10.29,
-      "temp": 16.1
+      "temp": 16.2
     },
     {
       "id": "cinque-terre",
@@ -242,7 +242,7 @@
       "zone": "Sicile",
       "lat": 38.12,
       "lon": 13.36,
-      "temp": 17.1
+      "temp": 17.0
     },
     {
       "id": "cefalu",
@@ -251,7 +251,7 @@
       "zone": "Sicile",
       "lat": 38.04,
       "lon": 14.02,
-      "temp": 17.1
+      "temp": 17.0
     },
     {
       "id": "taormine",
@@ -269,7 +269,7 @@
       "zone": "Sicile",
       "lat": 37.06,
       "lon": 15.29,
-      "temp": 17.9
+      "temp": 17.8
     },
     {
       "id": "cagliari",
@@ -278,7 +278,7 @@
       "zone": "Sardaigne",
       "lat": 39.22,
       "lon": 9.12,
-      "temp": 16.0
+      "temp": 15.8
     },
     {
       "id": "alghero",
@@ -296,7 +296,7 @@
       "zone": "Sardaigne",
       "lat": 40.92,
       "lon": 9.5,
-      "temp": 15.7
+      "temp": 15.6
     },
     {
       "id": "ostende",
@@ -305,7 +305,7 @@
       "zone": "Mer du Nord",
       "lat": 51.23,
       "lon": 2.93,
-      "temp": 9.0
+      "temp": 9.3
     },
     {
       "id": "knokke",
@@ -314,7 +314,7 @@
       "zone": "Mer du Nord",
       "lat": 51.35,
       "lon": 3.29,
-      "temp": 8.3
+      "temp": 8.5
     },
     {
       "id": "la-panne",
@@ -323,7 +323,7 @@
       "zone": "Mer du Nord",
       "lat": 51.1,
       "lon": 2.59,
-      "temp": 9.5
+      "temp": 9.7
     },
     {
       "id": "dunkerque",
@@ -332,7 +332,7 @@
       "zone": "Mer du Nord",
       "lat": 51.04,
       "lon": 2.38,
-      "temp": 10.2
+      "temp": 10.3
     },
     {
       "id": "etretat",
@@ -341,7 +341,7 @@
       "zone": "Manche",
       "lat": 49.71,
       "lon": 0.2,
-      "temp": 10.3
+      "temp": 10.4
     },
     {
       "id": "saint-malo",
@@ -350,7 +350,7 @@
       "zone": "Bretagne",
       "lat": 48.65,
       "lon": -2.03,
-      "temp": 10.8
+      "temp": 10.9
     },
     {
       "id": "biarritz",
@@ -476,7 +476,7 @@
       "zone": "Méditerranée",
       "lat": 39.47,
       "lon": -0.32,
-      "temp": 15.2
+      "temp": 15.1
     },
     {
       "id": "alicante",
@@ -485,7 +485,7 @@
       "zone": "Méditerranée",
       "lat": 38.34,
       "lon": -0.48,
-      "temp": 15.4
+      "temp": 15.2
     },
     {
       "id": "malaga",
@@ -494,7 +494,7 @@
       "zone": "Costa del Sol",
       "lat": 36.71,
       "lon": -4.42,
-      "temp": 15.2
+      "temp": 15.1
     },
     {
       "id": "marbella",
@@ -503,7 +503,7 @@
       "zone": "Costa del Sol",
       "lat": 36.51,
       "lon": -4.88,
-      "temp": 15.9
+      "temp": 16.5
     },
     {
       "id": "palma",
@@ -512,7 +512,7 @@
       "zone": "Baléares — Méditerranée",
       "lat": 39.57,
       "lon": 2.65,
-      "temp": 15.6
+      "temp": 15.7
     },
     {
       "id": "ibiza",
@@ -530,7 +530,7 @@
       "zone": "Atlantique",
       "lat": 38.7,
       "lon": -9.14,
-      "temp": 14.9
+      "temp": 14.8
     },
     {
       "id": "la-valette",
@@ -539,7 +539,7 @@
       "zone": "Méditerranée centrale",
       "lat": 35.9,
       "lon": 14.51,
-      "temp": 18.4
+      "temp": 18.3
     },
     {
       "id": "piran",
@@ -557,7 +557,7 @@
       "zone": "Adriatique",
       "lat": 43.51,
       "lon": 16.44,
-      "temp": 16.1
+      "temp": 16.0
     },
     {
       "id": "hvar",
@@ -575,7 +575,7 @@
       "zone": "Adriatique",
       "lat": 42.65,
       "lon": 18.09,
-      "temp": 16.8
+      "temp": 16.7
     },
     {
       "id": "kotor",
@@ -584,7 +584,7 @@
       "zone": "Adriatique",
       "lat": 42.29,
       "lon": 18.84,
-      "temp": 15.0
+      "temp": 15.1
     },
     {
       "id": "saranda",
@@ -602,7 +602,7 @@
       "zone": "Ionienne",
       "lat": 39.62,
       "lon": 19.92,
-      "temp": 17.4
+      "temp": 17.5
     },
     {
       "id": "thessalonique",
@@ -611,7 +611,7 @@
       "zone": "Égée",
       "lat": 40.63,
       "lon": 22.94,
-      "temp": 10.2
+      "temp": 10.0
     },
     {
       "id": "athenes",
@@ -629,7 +629,7 @@
       "zone": "Égée",
       "lat": 36.39,
       "lon": 25.46,
-      "temp": 18.7
+      "temp": 18.6
     },
     {
       "id": "heraklion",
@@ -656,7 +656,7 @@
       "zone": "Méditerranée orientale",
       "lat": 34.67,
       "lon": 33.04,
-      "temp": 18.0
+      "temp": 18.2
     },
     {
       "id": "antalya",
@@ -665,7 +665,7 @@
       "zone": "Méditerranée orientale",
       "lat": 36.89,
       "lon": 30.71,
-      "temp": 20.0
+      "temp": 19.9
     },
     {
       "id": "bodrum",
@@ -674,7 +674,7 @@
       "zone": "Égée",
       "lat": 37.03,
       "lon": 27.43,
-      "temp": 19.8
+      "temp": 19.9
     },
     {
       "id": "izmir",
@@ -683,7 +683,7 @@
       "zone": "Égée",
       "lat": 38.42,
       "lon": 27.14,
-      "temp": 16.0
+      "temp": 15.9
     },
     {
       "id": "alexandrie",
@@ -692,7 +692,7 @@
       "zone": "Méditerranée orientale",
       "lat": 31.2,
       "lon": 29.92,
-      "temp": 20.5
+      "temp": 20.4
     },
     {
       "id": "tunis",
@@ -710,7 +710,7 @@
       "zone": "Méditerranée",
       "lat": 35.83,
       "lon": 10.64,
-      "temp": 17.7
+      "temp": 17.6
     },
     {
       "id": "djerba",
@@ -719,7 +719,7 @@
       "zone": "Méditerranée",
       "lat": 33.81,
       "lon": 10.85,
-      "temp": 15.8
+      "temp": 15.6
     },
     {
       "id": "alger",
@@ -737,7 +737,7 @@
       "zone": "Détroit / Méditerranée",
       "lat": 35.78,
       "lon": -5.8,
-      "temp": 16.8
+      "temp": 16.3
     },
     {
       "id": "blankenberge",
@@ -746,7 +746,7 @@
       "zone": "Mer du Nord",
       "lat": 51.31,
       "lon": 3.13,
-      "temp": 8.7
+      "temp": 8.9
     },
     {
       "id": "nieuport",
@@ -755,7 +755,7 @@
       "zone": "Mer du Nord",
       "lat": 51.13,
       "lon": 2.75,
-      "temp": 9.6
+      "temp": 9.8
     },
     {
       "id": "scheveningen",
@@ -800,7 +800,7 @@
       "zone": "Mer Baltique",
       "lat": 54.35,
       "lon": 18.65,
-      "temp": 5.5
+      "temp": 5.6
     },
     {
       "id": "tallinn",
@@ -809,7 +809,7 @@
       "zone": "Golfe de Finlande",
       "lat": 59.44,
       "lon": 24.75,
-      "temp": 6.1
+      "temp": 6.0
     },
     {
       "id": "goteborg",
@@ -863,7 +863,7 @@
       "zone": "Atlantique Nord",
       "lat": 62.01,
       "lon": -6.77,
-      "temp": 8.5
+      "temp": 8.4
     },
     {
       "id": "edimbourg",
@@ -872,7 +872,7 @@
       "zone": "Mer du Nord",
       "lat": 55.95,
       "lon": -3.19,
-      "temp": 7.6
+      "temp": 7.8
     },
     {
       "id": "brighton",
@@ -890,7 +890,7 @@
       "zone": "Atlantique Nord",
       "lat": 53.27,
       "lon": -9.05,
-      "temp": 9.5
+      "temp": 9.7
     },
     {
       "id": "bordeaux",
@@ -899,7 +899,7 @@
       "zone": "Atlantique",
       "lat": 44.66,
       "lon": -1.17,
-      "temp": 12.3
+      "temp": 11.8
     },
     {
       "id": "la-rochelle",
@@ -917,7 +917,7 @@
       "zone": "Atlantique",
       "lat": 41.15,
       "lon": -8.61,
-      "temp": 13.8
+      "temp": 13.3
     },
     {
       "id": "algarve",
@@ -926,7 +926,7 @@
       "zone": "Atlantique",
       "lat": 37.1,
       "lon": -8.67,
-      "temp": 16.4
+      "temp": 16.3
     },
     {
       "id": "menorca",
@@ -944,7 +944,7 @@
       "zone": "Canaries — Atlantique",
       "lat": 29.04,
       "lon": -13.59,
-      "temp": 20.3
+      "temp": 20.2
     },
     {
       "id": "gran-canaria",
@@ -953,7 +953,7 @@
       "zone": "Canaries — Atlantique",
       "lat": 28.12,
       "lon": -15.43,
-      "temp": 21.3
+      "temp": 21.2
     },
     {
       "id": "paphos",
@@ -962,7 +962,7 @@
       "zone": "Méditerranée orientale",
       "lat": 34.77,
       "lon": 32.42,
-      "temp": 18.7
+      "temp": 18.8
     },
     {
       "id": "tel-aviv",
@@ -971,7 +971,7 @@
       "zone": "Méditerranée orientale",
       "lat": 32.09,
       "lon": 34.78,
-      "temp": 20.0
+      "temp": 20.2
     },
     {
       "id": "beyrouth",
@@ -1007,7 +1007,7 @@
       "zone": "Golfe Persique",
       "lat": 25.2,
       "lon": 55.27,
-      "temp": 22.4
+      "temp": 22.2
     },
     {
       "id": "mascate",
@@ -1016,7 +1016,7 @@
       "zone": "Golfe d'Oman",
       "lat": 23.59,
       "lon": 58.38,
-      "temp": 25.1
+      "temp": 24.9
     },
     {
       "id": "agadir",
@@ -1025,7 +1025,7 @@
       "zone": "Atlantique",
       "lat": 30.43,
       "lon": -9.6,
-      "temp": 17.9
+      "temp": 17.7
     },
     {
       "id": "casablanca",
@@ -1034,7 +1034,7 @@
       "zone": "Atlantique",
       "lat": 33.57,
       "lon": -7.59,
-      "temp": 17.9
+      "temp": 17.8
     },
     {
       "id": "cap-vert",
@@ -1043,7 +1043,7 @@
       "zone": "Atlantique",
       "lat": 16.76,
       "lon": -22.93,
-      "temp": 24.9
+      "temp": 24.7
     },
     {
       "id": "le-cap",
@@ -1052,7 +1052,7 @@
       "zone": "Atlantique Sud",
       "lat": -33.94,
       "lon": 18.38,
-      "temp": 13.8
+      "temp": 13.9
     },
     {
       "id": "durban",
@@ -1061,7 +1061,7 @@
       "zone": "Océan Indien",
       "lat": -29.86,
       "lon": 31.05,
-      "temp": 24.3
+      "temp": 24.6
     },
     {
       "id": "nosy-be",
@@ -1070,7 +1070,7 @@
       "zone": "Canal du Mozambique",
       "lat": -13.31,
       "lon": 48.26,
-      "temp": 31.9
+      "temp": 32.0
     },
     {
       "id": "seychelles",
@@ -1079,7 +1079,7 @@
       "zone": "Océan Indien",
       "lat": -4.68,
       "lon": 55.49,
-      "temp": 30.3
+      "temp": 30.1
     },
     {
       "id": "sri-lanka",
@@ -1088,7 +1088,7 @@
       "zone": "Océan Indien",
       "lat": 5.95,
       "lon": 80.46,
-      "temp": 28.7
+      "temp": 29.0
     },
     {
       "id": "koh-samui",
@@ -1097,7 +1097,7 @@
       "zone": "Golfe de Thaïlande",
       "lat": 9.51,
       "lon": 100.06,
-      "temp": 29.9
+      "temp": 30.0
     },
     {
       "id": "langkawi",
@@ -1115,7 +1115,7 @@
       "zone": "Mer de Sulu",
       "lat": 11.96,
       "lon": 121.93,
-      "temp": 28.5
+      "temp": 28.6
     },
     {
       "id": "okinawa",
@@ -1124,7 +1124,7 @@
       "zone": "Mer de Chine orientale",
       "lat": 26.21,
       "lon": 127.68,
-      "temp": 24.0
+      "temp": 23.9
     },
     {
       "id": "hong-kong",
@@ -1151,7 +1151,7 @@
       "zone": "Pacifique Sud",
       "lat": -28.0,
       "lon": 153.43,
-      "temp": 24.9
+      "temp": 25.2
     },
     {
       "id": "auckland",
@@ -1160,7 +1160,7 @@
       "zone": "Pacifique Sud",
       "lat": -36.85,
       "lon": 174.76,
-      "temp": 21.0
+      "temp": 21.4
     },
     {
       "id": "fidji",
@@ -1169,7 +1169,7 @@
       "zone": "Pacifique Sud",
       "lat": -17.78,
       "lon": 177.45,
-      "temp": 29.1
+      "temp": 29.3
     },
     {
       "id": "tahiti",
@@ -1178,7 +1178,7 @@
       "zone": "Pacifique Sud",
       "lat": -17.55,
       "lon": -149.57,
-      "temp": 27.3
+      "temp": 27.2
     },
     {
       "id": "maui",
@@ -1205,7 +1205,7 @@
       "zone": "Golfe du Mexique",
       "lat": 24.56,
       "lon": -81.78,
-      "temp": 25.1
+      "temp": 24.2
     },
     {
       "id": "tulum",
@@ -1214,7 +1214,7 @@
       "zone": "Caraïbes",
       "lat": 20.21,
       "lon": -87.46,
-      "temp": 28.0
+      "temp": 27.9
     },
     {
       "id": "punta-cana",
@@ -1223,7 +1223,7 @@
       "zone": "Caraïbes",
       "lat": 18.56,
       "lon": -68.37,
-      "temp": 28.3
+      "temp": 28.1
     },
     {
       "id": "la-havane",
@@ -1232,7 +1232,7 @@
       "zone": "Caraïbes",
       "lat": 23.14,
       "lon": -82.36,
-      "temp": 27.7
+      "temp": 27.6
     },
     {
       "id": "martinique",
@@ -1241,7 +1241,7 @@
       "zone": "Caraïbes",
       "lat": 14.6,
       "lon": -61.06,
-      "temp": 28.6
+      "temp": 28.3
     },
     {
       "id": "guadeloupe",
@@ -1250,7 +1250,7 @@
       "zone": "Caraïbes",
       "lat": 16.24,
       "lon": -61.53,
-      "temp": 28.6
+      "temp": 28.4
     },
     {
       "id": "cartagena",
@@ -1259,7 +1259,7 @@
       "zone": "Mer des Caraïbes",
       "lat": 10.39,
       "lon": -75.51,
-      "temp": 29.7
+      "temp": 29.4
     },
     {
       "id": "florianopolis",
@@ -1268,7 +1268,7 @@
       "zone": "Atlantique Sud",
       "lat": -27.59,
       "lon": -48.55,
-      "temp": 27.7
+      "temp": 27.3
     },
     {
       "id": "buenos-aires",
@@ -1277,7 +1277,7 @@
       "zone": "Atlantique Sud",
       "lat": -38.0,
       "lon": -57.54,
-      "temp": 22.1
+      "temp": 21.2
     },
     {
       "id": "reykjavik",
@@ -1286,7 +1286,7 @@
       "zone": "Atlantique Nord",
       "lat": 64.15,
       "lon": -21.94,
-      "temp": 4.0
+      "temp": 4.2
     },
     {
       "id": "tromso",
@@ -1313,7 +1313,7 @@
       "zone": "Mer Baltique",
       "lat": 59.33,
       "lon": 18.07,
-      "temp": 2.0
+      "temp": 2.6
     },
     {
       "id": "copenhague",
@@ -1322,7 +1322,7 @@
       "zone": "Øresund",
       "lat": 55.68,
       "lon": 12.57,
-      "temp": 4.8
+      "temp": 5.0
     },
     {
       "id": "helsinki",
@@ -1331,7 +1331,7 @@
       "zone": "Golfe de Finlande",
       "lat": 60.17,
       "lon": 24.94,
-      "temp": 2.2
+      "temp": 3.1
     }
   ]
 }
